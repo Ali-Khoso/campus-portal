@@ -1,0 +1,529 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { color-scheme: light dark; }
+  body { margin: 0; font: 14px -apple-system, system-ui, "Segoe UI", sans-serif; }
+  img { max-width: 100%; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body><title>Cupertino Kit</title>
+<style>
+  /* ---------- theme tokens : tri-state (bare :root = light) ---------- */
+  :root {
+    --bg: #f2f2f7;
+    --surface: #ffffff;
+    --fill: rgba(118,118,128,0.12);
+    --label: #000000;
+    --label-2: rgba(60,60,67,0.60);
+    --label-3: rgba(60,60,67,0.30);
+    --sep: rgba(60,60,67,0.29);
+    --tint: #007aff;
+    --green: #34c759;
+    --red: #ff3b30;
+    --glass-bg: rgba(255,255,255,0.72);
+    --glass-border: rgba(255,255,255,0.6);
+    --shadow: 0 1px 2px rgba(0,0,0,0.10), 0 10px 30px rgba(0,0,0,0.05);
+    --thumb-shadow: 0 3px 8px rgba(0,0,0,0.14), 0 1px 2px rgba(0,0,0,0.10);
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #000000;
+      --surface: #1c1c1e;
+      --fill: rgba(118,118,128,0.24);
+      --label: #ffffff;
+      --label-2: rgba(235,235,245,0.60);
+      --label-3: rgba(235,235,245,0.30);
+      --sep: rgba(84,84,88,0.60);
+      --tint: #0a84ff;
+      --green: #30d158;
+      --red: #ff453a;
+      --glass-bg: rgba(30,30,32,0.72);
+      --glass-border: rgba(255,255,255,0.10);
+      --shadow: 0 1px 2px rgba(0,0,0,0.6), 0 10px 30px rgba(0,0,0,0.4);
+      --thumb-shadow: 0 3px 8px rgba(0,0,0,0.5);
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #000000;
+    --surface: #1c1c1e;
+    --fill: rgba(118,118,128,0.24);
+    --label: #ffffff;
+    --label-2: rgba(235,235,245,0.60);
+    --label-3: rgba(235,235,245,0.30);
+    --sep: rgba(84,84,88,0.60);
+    --tint: #0a84ff;
+    --green: #30d158;
+    --red: #ff453a;
+    --glass-bg: rgba(30,30,32,0.72);
+    --glass-border: rgba(255,255,255,0.10);
+    --shadow: 0 1px 2px rgba(0,0,0,0.6), 0 10px 30px rgba(0,0,0,0.4);
+    --thumb-shadow: 0 3px 8px rgba(0,0,0,0.5);
+    color-scheme: dark;
+  }
+
+  /* ---------- base ---------- */
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--label);
+    font-family: -apple-system, "SF Pro Text", system-ui, "Segoe UI", Roboto, sans-serif;
+    font-size: 17px;
+    line-height: 1.4;
+    letter-spacing: -0.43px;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 { font-family: -apple-system, "SF Pro Display", system-ui, "Segoe UI", Roboto, sans-serif; margin: 0; text-wrap: balance; }
+  code, .mono { font-family: ui-monospace, "SF Mono", "SFMono-Regular", "Cascadia Code", Menlo, Consolas, monospace; }
+  a { color: var(--tint); text-underline-offset: 2px; }
+  :focus-visible { outline: 2px solid var(--tint); outline-offset: 3px; border-radius: 6px; }
+
+  /* ---------- top bar (dogfoods the glass) ---------- */
+  .bar {
+    position: sticky; top: 0; z-index: 50;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    padding: 10px clamp(16px, 4vw, 40px);
+    background: var(--glass-bg);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    backdrop-filter: blur(20px) saturate(180%);
+    border-bottom: 0.5px solid var(--sep);
+  }
+  .bar__name { font-size: 17px; font-weight: 700; letter-spacing: -0.4px; }
+  .bar__name span { color: var(--label-3); font-weight: 500; }
+
+  /* segmented control */
+  .seg { position: relative; display: flex; background: var(--fill); border-radius: 9px; padding: 2px; }
+  .seg__thumb {
+    position: absolute; top: 2px; left: 2px; bottom: 2px; width: calc((100% - 4px) / 3);
+    background: var(--surface); border-radius: 7px; box-shadow: var(--thumb-shadow);
+    transform: translateX(calc(var(--seg-i, 0) * 100%));
+    transition: transform 0.25s cubic-bezier(0.33, 0, 0, 1);
+  }
+  .seg button {
+    position: relative; z-index: 1; appearance: none; border: 0; background: none; cursor: pointer;
+    font: inherit; font-size: 13px; font-weight: 600; letter-spacing: -0.1px; color: var(--label);
+    padding: 5px 14px; flex: 1; min-width: 60px;
+  }
+  .seg button[aria-pressed="false"] { color: var(--label-2); }
+
+  /* ---------- layout ---------- */
+  main { max-width: 780px; margin: 0 auto; padding: clamp(28px, 6vw, 64px) clamp(16px, 4vw, 40px) 80px; }
+  .lede { font-size: 20px; line-height: 1.45; letter-spacing: -0.45px; color: var(--label); margin: 0 0 8px; }
+  .lede + p { color: var(--label-2); margin: 0; }
+
+  section { margin-top: 56px; }
+  .eyebrow {
+    font-size: 13px; font-weight: 400; letter-spacing: 0.5px; text-transform: uppercase;
+    color: var(--label-2); margin: 0 0 8px 4px;
+  }
+  .card {
+    background: var(--surface); border-radius: 14px; box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  .card--pad { padding: 20px; }
+  .note { font-size: 13px; line-height: 1.45; letter-spacing: -0.08px; color: var(--label-2); margin: 8px 4px 0; }
+
+  /* ---------- color ---------- */
+  .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 1px; background: var(--sep); }
+  .swatch { background: var(--surface); padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+  .chip { height: 44px; border-radius: 8px; border: 0.5px solid var(--sep); }
+  .swatch b { font-size: 13px; font-weight: 600; letter-spacing: -0.08px; overflow-wrap: anywhere; }
+  .swatch .mono { font-size: 11px; color: var(--label-2); letter-spacing: 0; overflow-wrap: anywhere; }
+
+  .palette { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 1px; background: var(--sep); }
+  .pal { background: var(--surface); padding: 10px; display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+  .pal .dot { width: 100%; height: 30px; border-radius: 7px; border: 0.5px solid var(--sep); }
+  .pal span { font-size: 11px; font-weight: 600; }
+  .pal .mono { font-size: 10px; color: var(--label-2); }
+
+  /* ---------- type specimen ---------- */
+  .type-row { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; padding: 14px 20px; border-top: 0.5px solid var(--sep); }
+  .type-row:first-child { border-top: 0; }
+  .type-row .sample { flex: 1; min-width: 0; color: var(--label); }
+  .type-row .spec { flex: none; font-size: 11px; color: var(--label-2); letter-spacing: 0; text-align: right; white-space: nowrap; }
+  .t-largeTitle  { font-size: 34px; line-height: 41px; font-weight: 700; letter-spacing: 0.37px; }
+  .t-title1      { font-size: 28px; line-height: 34px; font-weight: 400; letter-spacing: 0.36px; }
+  .t-title2      { font-size: 22px; line-height: 28px; font-weight: 400; letter-spacing: 0.35px; }
+  .t-title3      { font-size: 20px; line-height: 25px; font-weight: 400; letter-spacing: 0.38px; }
+  .t-headline    { font-size: 17px; line-height: 22px; font-weight: 600; letter-spacing: -0.43px; }
+  .t-body        { font-size: 17px; line-height: 22px; font-weight: 400; letter-spacing: -0.43px; }
+  .t-callout     { font-size: 16px; line-height: 21px; font-weight: 400; letter-spacing: -0.31px; }
+  .t-subheadline { font-size: 15px; line-height: 20px; font-weight: 400; letter-spacing: -0.23px; }
+  .t-footnote    { font-size: 13px; line-height: 18px; font-weight: 400; letter-spacing: -0.08px; }
+  .t-caption1    { font-size: 12px; line-height: 16px; font-weight: 400; letter-spacing: 0; }
+  .t-caption2    { font-size: 11px; line-height: 13px; font-weight: 400; letter-spacing: 0.06px; }
+
+  /* ---------- materials ---------- */
+  .stage {
+    position: relative; border-radius: 20px; overflow: hidden; padding: 22px;
+    min-height: 340px; display: flex; flex-direction: column; justify-content: space-between;
+    background:
+      radial-gradient(at 18% 12%, #5e5ce6 0, transparent 46%),
+      radial-gradient(at 82% 4%, #ff375f 0, transparent 44%),
+      radial-gradient(at 66% 88%, #ff9f0a 0, transparent 46%),
+      radial-gradient(at 4% 96%, #0a84ff 0, transparent 44%),
+      #17171a;
+  }
+  .stage__scroll {
+    position: absolute; inset: 0; padding: 76px 22px 92px; overflow-y: auto; color: #fff;
+    font-size: 15px; line-height: 1.5;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 76px, #000 calc(100% - 92px), transparent 100%);
+            mask-image: linear-gradient(to bottom, transparent 0, #000 76px, #000 calc(100% - 92px), transparent 100%);
+  }
+  .stage__scroll p { margin: 0 0 12px; max-width: 46ch; text-shadow: 0 1px 8px rgba(0,0,0,0.35); }
+  .glass {
+    position: relative; z-index: 2;
+    background: rgba(255,255,255,0.16);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    backdrop-filter: blur(20px) saturate(180%);
+    border: 0.5px solid rgba(255,255,255,0.4);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.25), inset 0 0.5px 0 rgba(255,255,255,0.5);
+    color: #fff;
+  }
+  .glass--toolbar { align-self: center; display: flex; gap: 6px; padding: 6px; border-radius: 999px; }
+  .glass--toolbar button {
+    appearance: none; border: 0; cursor: pointer; color: #fff; font: inherit; font-size: 14px; font-weight: 600;
+    background: rgba(255,255,255,0.16); border-radius: 999px; padding: 8px 16px;
+  }
+  .glass--toolbar button.primary { background: #0a84ff; }
+  .glass--nowplaying { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 16px; }
+  .glass--nowplaying .art { width: 40px; height: 40px; border-radius: 8px; background: linear-gradient(135deg, #ff375f, #ff9f0a); flex: none; }
+  .glass--nowplaying .np-t { font-size: 14px; font-weight: 600; }
+  .glass--nowplaying .np-s { font-size: 12px; opacity: 0.8; }
+  .rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1px; background: var(--sep); margin-top: 1px; }
+  .rule { background: var(--surface); padding: 14px; }
+  .rule b { font-size: 13px; font-weight: 600; display: block; margin-bottom: 3px; }
+  .rule span { font-size: 12px; color: var(--label-2); line-height: 1.4; }
+  .mat-specs { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-top: 14px; }
+  .mat-specs > div { background: var(--surface); border-radius: 12px; box-shadow: var(--shadow); padding: 14px; }
+  .mat-specs b { font-size: 13px; font-weight: 600; }
+  .mat-specs .mono { display: block; font-size: 11px; color: var(--label-2); margin-top: 6px; letter-spacing: 0; line-height: 1.5; }
+
+  /* ---------- components ---------- */
+  .stack { display: flex; flex-direction: column; gap: 22px; }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn {
+    appearance: none; border: 0; cursor: pointer; font: inherit; font-size: 17px; font-weight: 600;
+    letter-spacing: -0.4px; padding: 0 18px; height: 44px; border-radius: 10px;
+    transition: transform 0.28s linear(0,0.05,0.2,0.46,0.73,0.92,1.02,1.05,1.04,1.01,1), filter 0.15s;
+  }
+  .btn:active { transform: scale(0.96); }
+  .btn--filled { background: var(--tint); color: #fff; }
+  .btn--tinted { background: var(--fill); color: var(--tint); }
+  .btn--gray   { background: var(--fill); color: var(--label); }
+  .btn--plain  { background: transparent; color: var(--tint); }
+  .btn--destructive { background: var(--fill); color: var(--red); }
+
+  .list { background: var(--surface); border-radius: 14px; box-shadow: var(--shadow); overflow: hidden; }
+  .li { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 11px 16px; border-top: 0.5px solid var(--sep); }
+  .li:first-child { border-top: 0; }
+  .li__t { flex: 1; font-size: 17px; letter-spacing: -0.4px; }
+  .li__v { font-size: 17px; color: var(--label-2); letter-spacing: -0.4px; }
+  .li__chev { width: 7px; height: 12px; flex: none; color: var(--label-3); }
+  .li--danger .li__t { color: var(--red); }
+
+  /* iOS switch */
+  .switch { appearance: none; border: 0; cursor: pointer; flex: none; width: 51px; height: 31px; border-radius: 999px; background: var(--fill); position: relative; transition: background 0.2s; }
+  .switch[aria-checked="true"] { background: var(--green); }
+  .switch::after {
+    content: ""; position: absolute; top: 2px; left: 2px; width: 27px; height: 27px; border-radius: 50%;
+    background: #fff; box-shadow: 0 3px 8px rgba(0,0,0,0.15), 0 1px 2px rgba(0,0,0,0.1);
+    transition: transform 0.28s linear(0,0.05,0.2,0.46,0.73,0.92,1.02,1.05,1.04,1.01,1);
+  }
+  .switch[aria-checked="true"]::after { transform: translateX(20px); }
+
+  .usage { margin-top: 12px; height: 8px; border-radius: 4px; background: var(--fill); overflow: hidden; }
+  .usage > i { display: block; height: 100%; width: 19%; background: var(--tint); border-radius: 4px; }
+
+  /* ---------- motion ---------- */
+  .motion-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+  .mtile { background: var(--surface); border-radius: 14px; box-shadow: var(--shadow); padding: 16px; cursor: pointer; }
+  .mtile b { font-size: 15px; font-weight: 600; }
+  .mtile .mono { display: block; font-size: 11px; color: var(--label-2); margin-top: 3px; letter-spacing: 0; }
+  .mtrack { margin-top: 14px; height: 34px; border-radius: 8px; background: var(--fill); position: relative; }
+  .mpuck { position: absolute; top: 3px; left: 3px; width: 28px; height: 28px; border-radius: 7px; background: var(--tint); }
+  .mtile[data-spring="smooth"] .mpuck { transition: transform 0.5s linear(0,0.006,0.025,0.101,0.22,0.395,0.565,0.715,0.83,0.911,0.96,0.987,1); }
+  .mtile[data-spring="snappy"] .mpuck { transition: transform 0.3s linear(0,0.05,0.2,0.46,0.73,0.92,1.02,1.05,1.04,1.01,1); }
+  .mtile[data-spring="bouncy"] .mpuck { transition: transform 0.5s linear(0,0.03,0.16,0.4,0.69,0.94,1.09,1.13,1.09,1.02,0.98,0.99,1); }
+
+  /* ---------- source map ---------- */
+  .srcmap { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .srcmap th, .srcmap td { text-align: left; padding: 10px 12px; border-top: 0.5px solid var(--sep); vertical-align: top; }
+  .srcmap thead th { border-top: 0; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--label-2); font-weight: 400; }
+  .srcmap td:first-child { white-space: nowrap; }
+  .srcmap .mono { font-size: 12px; color: var(--label); letter-spacing: 0; }
+  .srcmap .rule-txt { color: var(--label-2); }
+
+  footer { max-width: 780px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 40px) 64px; color: var(--label-2); font-size: 13px; line-height: 1.5; }
+  footer code { background: var(--fill); padding: 1px 6px; border-radius: 5px; font-size: 12px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition-duration: 0.01ms !important; }
+    .mtile.is-on .mpuck { opacity: 0.5; }
+  }
+</style>
+
+<header class="bar">
+  <div class="bar__name">Cupertino&nbsp;Kit <span>&nbsp;/ design tokens</span></div>
+  <div class="seg" id="theme" role="group" aria-label="Color theme">
+    <div class="seg__thumb" aria-hidden="true"></div>
+    <button data-theme-choice="auto" aria-pressed="true">Auto</button>
+    <button data-theme-choice="light" aria-pressed="false">Light</button>
+    <button data-theme-choice="dark" aria-pressed="false">Dark</button>
+  </div>
+</header>
+
+<main>
+  <p class="lede">An Apple design language for a React Native&nbsp;+&nbsp;Tauri app — one token set for iOS, Android, the browser, and the Tauri desktop build.</p>
+  <p>Distilled from the <code>skills/design</code> folder of the apple-skills repo (which targets native SwiftUI). Every value below ships as a <code>.ts</code> file in <code>design-system/tokens/</code>; this page mirrors them and is itself typeset in the system it documents.</p>
+
+  <section id="color">
+    <p class="eyebrow">Color · semantic roles</p>
+    <div class="card">
+      <div class="swatches" id="semantic"></div>
+    </div>
+    <p class="note">Use the role name in UI code (<code>color.label</code>, <code>color.separator</code>), never the hex — that is what gives you dark mode, contrast, and vibrancy for free. Chips render the current theme; the mono line shows light / dark.</p>
+
+    <p class="eyebrow" style="margin-top:28px">Color · system palette</p>
+    <div class="card">
+      <div class="palette" id="palette"></div>
+    </div>
+    <p class="note">The 12 tinted colors + the 6-step gray ramp. <b>Tint only the primary action</b> on a screen — “when every element is tinted, nothing stands out.”</p>
+  </section>
+
+  <section id="type">
+    <p class="eyebrow">Typography · Dynamic Type scale</p>
+    <div class="card" id="typeSpecimen"></div>
+    <p class="note">Build hierarchy from 2–3 of these styles plus the <b>emphasized</b> (bold-trait) variant before reaching for a new font or a hardcoded size. On Apple platforms the system font also blends optical sizes continuously between 17 and 28&nbsp;pt. Spec = size / leading · weight · tracking&nbsp;(pt).</p>
+  </section>
+
+  <section id="materials">
+    <p class="eyebrow">Materials · Liquid Glass</p>
+    <div class="stage">
+      <div class="stage__scroll">
+        <p>Liquid Glass is the material of the <b>navigation layer</b> — bars, toolbars, floating controls. It never coats the content layer: lists, rows, and cards stay opaque.</p>
+        <p>It adapts to what scrolls behind it, so text stays legible over any wallpaper, photo, or album art. Scroll this panel — the toolbar and the mini-player hold their contrast.</p>
+        <p>Two variants exist and an interface picks one: <b>Regular</b> (adaptive, the default) or <b>Clear</b> (only over media, with a dimming layer beneath). Never both.</p>
+        <p>Elements sitting on glass do not get the material again — that would be glass on glass. Style them with fills and vibrancy instead.</p>
+      </div>
+      <div class="glass glass--toolbar">
+        <button>Today</button>
+        <button class="primary">＋ New</button>
+        <button>Filter</button>
+      </div>
+      <div class="glass glass--nowplaying">
+        <div class="art" aria-hidden="true"></div>
+        <div style="flex:1">
+          <div class="np-t">Weightless</div>
+          <div class="np-s">Marconi Union — playing</div>
+        </div>
+        <div aria-hidden="true" style="letter-spacing:2px;font-size:13px">▁▅█▃</div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <div class="rules">
+        <div class="rule"><b>Navigation layer only</b><span>Bars, toolbars, floating controls — not tables, lists, or rows.</span></div>
+        <div class="rule"><b>Never glass on glass</b><span>On-glass elements use <code>fill.*</code> + vibrancy, not another blur.</span></div>
+        <div class="rule"><b>One variant per interface</b><span>Regular <i>or</i> Clear, chosen once for the whole app.</span></div>
+        <div class="rule"><b>Scroll edge effect</b><span>A soft fade separates a floating bar from content — only where one exists.</span></div>
+      </div>
+    </div>
+    <div class="mat-specs">
+      <div><b>Regular</b><span class="mono">blur(20px) saturate(180%)<br>bg 72% · hairline 55%<br>expo-blur intensity 70</span></div>
+      <div><b>Clear</b><span class="mono">blur(6px) · no adaptive<br>bg 10% + dimming scrim<br>media-rich content only</span></div>
+      <div><b>Chrome</b><span class="mono">blur(22px) saturate(180%)<br>bg 80% · nav bar / tab bar<br>+ hairline on scroll</span></div>
+    </div>
+    <p class="note">Web / Tauri uses CSS <code>backdrop-filter</code> (WebView2 on Windows is Chromium, so it works); native uses <code>expo-blur</code>. <code>GlassView</code> switches automatically.</p>
+  </section>
+
+  <section id="components">
+    <p class="eyebrow">Components</p>
+    <div class="stack">
+      <div>
+        <div class="btn-row">
+          <button class="btn btn--filled">Continue</button>
+          <button class="btn btn--tinted">Add Photo</button>
+          <button class="btn btn--gray">Skip</button>
+          <button class="btn btn--plain">Not Now</button>
+          <button class="btn btn--destructive">Delete</button>
+        </div>
+        <p class="note">Filled = the one primary action. Press any button — scale 0.96 on the snappy spring.</p>
+      </div>
+
+      <div>
+        <div class="list" id="list">
+          <div class="li"><span class="li__t">Appearance</span><span class="li__v">Automatic</span><svg class="li__chev" viewBox="0 0 7 12" fill="none"><path d="M1 1l5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="li"><span class="li__t">Haptics</span><button class="switch" role="switch" aria-checked="true" aria-label="Haptics"></button></div>
+          <div class="li"><span class="li__t">Downloads</span><span class="li__v">Wi-Fi Only</span><svg class="li__chev" viewBox="0 0 7 12" fill="none"><path d="M1 1l5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="li li--danger"><span class="li__t">Sign Out</span></div>
+        </div>
+        <p class="note">The grouped list is the <b>content</b> layer — opaque surface, inset separators, concentric corners. Not glass.</p>
+      </div>
+
+      <div>
+        <div class="card card--pad">
+          <div class="t-headline" style="font-family:inherit">Storage</div>
+          <div class="t-footnote" style="color:var(--label-2)">12.4 GB of 64 GB used</div>
+          <div class="usage" aria-hidden="true"><i></i></div>
+        </div>
+        <p class="note">A <code>Card</code> — elevated content tile with a soft shadow.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="motion">
+    <p class="eyebrow">Motion · spring presets</p>
+    <div class="motion-grid">
+      <div class="mtile" data-spring="smooth"><b>Smooth</b><span class="mono">duration 0.5 · bounce 0</span><div class="mtrack"><div class="mpuck"></div></div></div>
+      <div class="mtile" data-spring="snappy"><b>Snappy</b><span class="mono">duration 0.3 · bounce 0.15</span><div class="mtrack"><div class="mpuck"></div></div></div>
+      <div class="mtile" data-spring="bouncy"><b>Bouncy</b><span class="mono">duration 0.5 · bounce 0.3</span><div class="mtrack"><div class="mpuck"></div></div></div>
+    </div>
+    <p class="note">Tap a tile. Springs for anything interactive (they keep velocity when retargeted mid-flight); timing curves only for fades and progress. Nothing over ~0.5&nbsp;s for UI feedback, and Reduce Motion swaps travel for a fade.</p>
+  </section>
+
+  <section id="source">
+    <p class="eyebrow">Where each token comes from</p>
+    <div class="card card--pad">
+      <table class="srcmap">
+        <thead><tr><th>Token file</th><th>Source skill</th><th>Rule it carries</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">colors.ts</td><td>HIG → Color</td><td class="rule-txt">Semantic names in code; tint only primary actions.</td></tr>
+          <tr><td class="mono">typography.ts</td><td>design/typography</td><td class="rule-txt">2–3 text styles + emphasized before new fonts; never hardcode size; wrap, don't truncate.</td></tr>
+          <tr><td class="mono">materials.ts</td><td>design/liquid-glass</td><td class="rule-txt">Navigation layer only; never glass on glass; one variant per interface.</td></tr>
+          <tr><td class="mono">motion.ts</td><td>design/animation-patterns</td><td class="rule-txt">Gen-3 {duration, bounce} springs; ≤0.5s feedback; Reduce-Motion path required.</td></tr>
+          <tr><td class="mono">layout.ts</td><td>HIG → Layout</td><td class="rule-txt">4pt grid; continuous corners; concentric nesting; 44pt hit targets.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Icons: <code>design/sf-symbols</code> — SF Symbols are Apple-only (<code>expo-symbols</code> on iOS), so a matching line-icon set covers Android and web.</p>
+  </section>
+</main>
+
+<footer>
+  Generated as a starter for the React Native&nbsp;+&nbsp;Tauri project. Tokens live in <code>design-system/tokens/*.ts</code>, components in <code>design-system/components/*.tsx</code>. Nothing is compiled yet — Node.js isn't installed on this machine. Full source repo: <a href="https://github.com/rshankras/claude-code-apple-skills" target="_blank" rel="noopener">rshankras/claude-code-apple-skills</a>.
+</footer>
+
+<script>
+  (function () {
+    "use strict";
+
+    // ---------- theme ----------
+    var seg = document.getElementById("theme");
+    var thumb = seg.querySelector(".seg__thumb");
+    var btns = Array.prototype.slice.call(seg.querySelectorAll("button"));
+    var order = ["auto", "light", "dark"];
+
+    function apply(choice) {
+      if (choice === "auto") document.documentElement.removeAttribute("data-theme");
+      else document.documentElement.setAttribute("data-theme", choice);
+      thumb.style.setProperty("--seg-i", order.indexOf(choice));
+      btns.forEach(function (b) {
+        b.setAttribute("aria-pressed", String(b.dataset.themeChoice === choice));
+      });
+      try { localStorage.setItem("ck-theme", choice); } catch (e) {}
+    }
+    btns.forEach(function (b) {
+      b.addEventListener("click", function () { apply(b.dataset.themeChoice); });
+    });
+    var saved = "auto";
+    try { saved = localStorage.getItem("ck-theme") || "auto"; } catch (e) {}
+    apply(order.indexOf(saved) >= 0 ? saved : "auto");
+
+    // ---------- color data ----------
+    var semantic = [
+      ["label", "#000000", "#FFFFFF"],
+      ["secondaryLabel", "rgba(60,60,67,.6)", "rgba(235,235,245,.6)"],
+      ["tertiaryLabel", "rgba(60,60,67,.3)", "rgba(235,235,245,.3)"],
+      ["systemBackground", "#FFFFFF", "#000000"],
+      ["secondarySystemBg", "#F2F2F7", "#1C1C1E"],
+      ["systemGroupedBg", "#F2F2F7", "#000000"],
+      ["secondaryGroupedBg", "#FFFFFF", "#1C1C1E"],
+      ["separator", "rgba(60,60,67,.29)", "rgba(84,84,88,.6)"],
+      ["systemFill", "rgba(120,120,128,.2)", "rgba(120,120,128,.36)"],
+      ["tint (systemBlue)", "#007AFF", "#0A84FF"]
+    ];
+    var palette = [
+      ["red", "#FF3B30", "#FF453A"], ["orange", "#FF9500", "#FF9F0A"],
+      ["yellow", "#FFCC00", "#FFD60A"], ["green", "#34C759", "#30D158"],
+      ["mint", "#00C7BE", "#63E6E2"], ["teal", "#30B0C7", "#40C8E0"],
+      ["cyan", "#32ADE6", "#64D2FF"], ["blue", "#007AFF", "#0A84FF"],
+      ["indigo", "#5856D6", "#5E5CE6"], ["purple", "#AF52DE", "#BF5AF2"],
+      ["pink", "#FF2D55", "#FF375F"], ["brown", "#A2845E", "#AC8E68"],
+      ["gray", "#8E8E93", "#8E8E93"], ["gray2", "#AEAEB2", "#636366"],
+      ["gray3", "#C7C7CC", "#48484A"], ["gray4", "#D1D1D6", "#3A3A3C"],
+      ["gray5", "#E5E5EA", "#2C2C2E"], ["gray6", "#F2F2F7", "#1C1C1E"]
+    ];
+
+    function isDark() {
+      var attr = document.documentElement.getAttribute("data-theme");
+      if (attr === "dark") return true;
+      if (attr === "light") return false;
+      return window.matchMedia("(prefers-color-scheme: dark)").matches;
+    }
+
+    var semEl = document.getElementById("semantic");
+    var palEl = document.getElementById("palette");
+    function paintColors() {
+      var d = isDark();
+      semEl.innerHTML = semantic.map(function (r) {
+        return '<div class="swatch"><div class="chip" style="background:' + (d ? r[2] : r[1]) + '"></div>' +
+          "<b>" + r[0] + '</b><div class="mono">L ' + r[1] + "<br>D " + r[2] + "</div></div>";
+      }).join("");
+      palEl.innerHTML = palette.map(function (r) {
+        return '<div class="pal"><div class="dot" style="background:' + (d ? r[2] : r[1]) + '"></div>' +
+          "<span>" + r[0] + '</span><div class="mono">' + (d ? r[2] : r[1]) + "</div></div>";
+      }).join("");
+    }
+    paintColors();
+    window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", paintColors);
+    new MutationObserver(paintColors).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+
+    // ---------- type specimen ----------
+    var styles = [
+      ["largeTitle", "Library", "34 / 41", "W400", "+0.37"],
+      ["title1", "Recently Added", "28 / 34", "W400", "+0.36"],
+      ["title2", "Playlists", "22 / 28", "W400", "+0.35"],
+      ["title3", "Made for You", "20 / 25", "W400", "+0.38"],
+      ["headline", "Downloaded Albums", "17 / 22", "W600", "−0.43"],
+      ["body", "Tap an album to play. Downloads work offline.", "17 / 22", "W400", "−0.43"],
+      ["callout", "Storage almost full", "16 / 21", "W400", "−0.31"],
+      ["subheadline", "Updated just now", "15 / 20", "W400", "−0.23"],
+      ["footnote", "3 songs · 11 min", "13 / 18", "W400", "−0.08"],
+      ["caption1", "Remastered 2024", "12 / 16", "W400", "0"],
+      ["caption2", "Lossless Audio", "11 / 13", "W400", "+0.06"]
+    ];
+    document.getElementById("typeSpecimen").innerHTML = styles.map(function (s) {
+      return '<div class="type-row"><div class="sample t-' + s[0] + '">' + s[1] + "</div>" +
+        '<div class="spec mono">' + s[2] + " &middot; " + s[3] + " &middot; " + s[4] + "</div></div>";
+    }).join("");
+
+    // ---------- switch ----------
+    document.querySelectorAll(".switch").forEach(function (sw) {
+      sw.addEventListener("click", function () {
+        sw.setAttribute("aria-checked", sw.getAttribute("aria-checked") === "true" ? "false" : "true");
+      });
+    });
+
+    // ---------- motion ----------
+    document.querySelectorAll(".mtile").forEach(function (tile) {
+      var puck = tile.querySelector(".mpuck");
+      var track = tile.querySelector(".mtrack");
+      tile.addEventListener("click", function () {
+        var on = tile.classList.toggle("is-on");
+        var dist = track.clientWidth - puck.clientWidth - 6;
+        puck.style.transform = on ? "translateX(" + dist + "px)" : "translateX(0)";
+      });
+    });
+  })();
+</script>
+
+</body>
+</html>
+

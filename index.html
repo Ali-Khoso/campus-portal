@@ -1,0 +1,1325 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>:root{color-scheme:light dark}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap">
+<title>Saint Johns Jacobabad</title>
+<style>
+  /* ============ tokens : bare :root = light ============ */
+  :root {
+    --paper: #f3f6f4;
+    --surface: #ffffff;
+    --surface-2: #eaeeeb;
+    --ink: #11211d;
+    --ink-soft: #47574f;
+    --ink-faint: #7d8b83;
+    --line: rgba(17,33,29,0.12);
+    --line-strong: rgba(17,33,29,0.20);
+
+    --brand: #0f3d3a;          /* deep pine — section fills */
+    --brand-deep: #0a2b29;
+    --brand-ink: #0f3d3a;      /* brand-colored text on paper */
+    --brand-bright: #1c6f66;
+    --brass: #b9822a;          /* accent */
+    --brass-ink: #9a6a1f;
+    --brass-soft: #ecd7a8;
+
+    --good: #2f8f4e;
+    --warn: #c2891c;
+    --bad: #c0392f;
+
+    --glass-bg: rgba(255,255,255,0.60);
+    --glass-brd: rgba(255,255,255,0.72);
+    --glass-shadow: 0 10px 40px rgba(10,43,41,0.14), inset 0 0.5px 0 rgba(255,255,255,0.7);
+
+    --shadow-sm: 0 1px 2px rgba(10,43,41,0.06), 0 6px 18px rgba(10,43,41,0.06);
+    --shadow-lg: 0 4px 12px rgba(10,43,41,0.10), 0 24px 60px rgba(10,43,41,0.12);
+
+    --serif: "Newsreader", "Iowan Old Style", Georgia, "Times New Roman", serif;
+    --sans: "Public Sans", -apple-system, system-ui, "Segoe UI", Roboto, sans-serif;
+    --urdu: "Noto Nastaliq Urdu", "Newsreader", serif;
+
+    --r-sm: 10px; --r: 16px; --r-lg: 24px; --r-xl: 34px;
+    --maxw: 1120px;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #071310;
+      --surface: #0e1c18;
+      --surface-2: #14241f;
+      --ink: #eef3f0;
+      --ink-soft: #a6b6ae;
+      --ink-faint: #74847c;
+      --line: rgba(255,255,255,0.12);
+      --line-strong: rgba(255,255,255,0.20);
+      --brand: #0f3d3a;
+      --brand-deep: #0a2523;
+      --brand-ink: #6fd6c6;
+      --brand-bright: #6fd6c6;
+      --brass: #d8a444;
+      --brass-ink: #e6bf76;
+      --glass-bg: rgba(14,28,24,0.55);
+      --glass-brd: rgba(255,255,255,0.12);
+      --glass-shadow: 0 10px 40px rgba(0,0,0,0.5), inset 0 0.5px 0 rgba(255,255,255,0.10);
+      --shadow-sm: 0 1px 2px rgba(0,0,0,0.4), 0 6px 18px rgba(0,0,0,0.4);
+      --shadow-lg: 0 4px 12px rgba(0,0,0,0.5), 0 24px 60px rgba(0,0,0,0.55);
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #071310; --surface: #0e1c18; --surface-2: #14241f;
+    --ink: #eef3f0; --ink-soft: #a6b6ae; --ink-faint: #74847c;
+    --line: rgba(255,255,255,0.12); --line-strong: rgba(255,255,255,0.20);
+    --brand: #0f3d3a; --brand-deep: #0a2523; --brand-ink: #6fd6c6; --brand-bright: #6fd6c6;
+    --brass: #d8a444; --brass-ink: #e6bf76;
+    --glass-bg: rgba(14,28,24,0.55); --glass-brd: rgba(255,255,255,0.12);
+    --glass-shadow: 0 10px 40px rgba(0,0,0,0.5), inset 0 0.5px 0 rgba(255,255,255,0.10);
+    --shadow-sm: 0 1px 2px rgba(0,0,0,0.4), 0 6px 18px rgba(0,0,0,0.4);
+    --shadow-lg: 0 4px 12px rgba(0,0,0,0.5), 0 24px 60px rgba(0,0,0,0.55);
+    color-scheme: dark;
+  }
+
+  /* ============ base ============ */
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    margin: 0; background: var(--paper); color: var(--ink);
+    font-family: var(--sans); font-size: 17px; line-height: 1.6;
+    -webkit-font-smoothing: antialiased; overflow-x: hidden;
+  }
+  h1, h2, h3, h4 { font-family: var(--serif); font-weight: 500; line-height: 1.12; margin: 0; text-wrap: balance; letter-spacing: -0.01em; }
+  p { margin: 0; }
+  a { color: inherit; text-decoration: none; }
+  img { max-width: 100%; display: block; }
+  ::selection { background: var(--brass-soft); color: var(--brand-deep); }
+  :focus-visible { outline: 2.5px solid var(--brass); outline-offset: 3px; border-radius: 6px; }
+  button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; }
+
+  .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
+  .eyebrow { font-family: var(--sans); font-size: 12.5px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--brass-ink); }
+  .lede { font-size: clamp(18px, 2.2vw, 21px); color: var(--ink-soft); line-height: 1.55; max-width: 60ch; }
+  .u-serif-it { font-style: italic; }
+
+  /* reveal (failsafe: visible without JS) */
+  .reveal { opacity: 1; transform: none; }
+  .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
+  .js .reveal.in { opacity: 1; transform: none; }
+  .js .reveal.d1 { transition-delay: .07s; } .js .reveal.d2 { transition-delay: .14s; } .js .reveal.d3 { transition-delay: .21s; } .js .reveal.d4 { transition-delay: .28s; }
+  @media (prefers-reduced-motion: reduce) { .js .reveal { opacity: 1 !important; transform: none !important; transition: none; } }
+
+  /* ============ buttons ============ */
+  .btn { display: inline-flex; align-items: center; gap: 9px; padding: 13px 22px; border-radius: 999px;
+    font-family: var(--sans); font-weight: 600; font-size: 15.5px; letter-spacing: 0.01em;
+    transition: transform .28s cubic-bezier(.2,.8,.2,1), box-shadow .28s, background .2s, color .2s; will-change: transform; }
+  .btn:active { transform: scale(.96); }
+  .btn--primary { background: var(--brass); color: #1c1204; box-shadow: 0 6px 20px rgba(185,130,42,0.35); }
+  .btn--primary:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(185,130,42,0.45); }
+  .btn--dark { background: var(--brand); color: #eafffb; }
+  .btn--dark:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+  .btn--ghost { border: 1.5px solid var(--line-strong); color: var(--ink); }
+  .btn--ghost:hover { border-color: var(--brand-ink); color: var(--brand-ink); transform: translateY(-2px); }
+  .btn--sm { padding: 9px 16px; font-size: 14px; }
+
+  /* ============ top nav (Liquid Glass — navigation layer) ============ */
+  .nav {
+    position: fixed; inset: 0 0 auto 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between; gap: 20px;
+    padding: 12px clamp(16px, 4vw, 40px);
+    background: var(--glass-bg);
+    -webkit-backdrop-filter: blur(22px) saturate(180%); backdrop-filter: blur(22px) saturate(180%);
+    border-bottom: 0.5px solid var(--glass-brd);
+    transition: padding .3s, background .3s;
+  }
+  .nav.scrolled { padding-top: 8px; padding-bottom: 8px; box-shadow: 0 1px 0 var(--line); }
+  .brandmark { display: flex; align-items: center; gap: 12px; }
+  .crest { width: 40px; height: 40px; flex: none; }
+  .brandmark .wm { font-family: var(--serif); font-weight: 600; font-size: 18px; line-height: 1; letter-spacing: -0.01em; }
+  .brandmark .wm small { display: block; font-family: var(--sans); font-weight: 600; font-size: 10px; letter-spacing: 0.13em; text-transform: uppercase; color: var(--ink-faint); margin-top: 3px; }
+  .nav-links { display: flex; align-items: center; gap: 4px; }
+  .nav-links a { padding: 9px 12px; border-radius: 9px; font-size: 14.5px; font-weight: 600; color: var(--ink-soft); position: relative; transition: color .2s; }
+  .nav-links a::after { content: ""; position: absolute; left: 12px; right: 12px; bottom: 5px; height: 2px; background: var(--brass); border-radius: 2px; transform: scaleX(0); transform-origin: left; transition: transform .28s cubic-bezier(.2,.8,.2,1); }
+  .nav-links a:hover { color: var(--ink); } .nav-links a:hover::after { transform: scaleX(1); }
+  .nav-right { display: flex; align-items: center; gap: 10px; }
+  .theme-toggle { width: 38px; height: 38px; border-radius: 999px; display: grid; place-items: center; border: 1px solid var(--line); color: var(--ink-soft); transition: transform .3s, color .2s, border-color .2s; }
+  .theme-toggle:hover { color: var(--brand-ink); border-color: var(--brand-ink); transform: rotate(-18deg); }
+  .nav-burger { display: none; width: 40px; height: 40px; border-radius: 10px; border: 1px solid var(--line); }
+  .nav-burger span, .nav-burger span::before, .nav-burger span::after { content: ""; display: block; width: 17px; height: 2px; background: currentColor; border-radius: 2px; margin: 0 auto; position: relative; transition: .3s; }
+  .nav-burger span::before { position: absolute; top: -6px; } .nav-burger span::after { position: absolute; top: 6px; }
+
+  /* ============ HERO ============ */
+  .hero { position: relative; padding: 168px 0 96px; overflow: hidden; isolation: isolate; }
+  .hero__bg { position: absolute; inset: 0; z-index: -2; background:
+      radial-gradient(60% 55% at 12% 8%, #1c6f66 0%, transparent 60%),
+      radial-gradient(55% 60% at 92% 4%, #0c332f 0%, transparent 55%),
+      radial-gradient(70% 70% at 80% 100%, #16564f 0%, transparent 60%),
+      linear-gradient(160deg, #0c332f, #0a2523);
+  }
+  .hero__bg::after { content: ""; position: absolute; inset: 0; opacity: .5;
+    background-image: radial-gradient(rgba(255,255,255,0.10) 1px, transparent 1.4px); background-size: 26px 26px;
+    -webkit-mask-image: radial-gradient(70% 60% at 50% 40%, #000, transparent 75%); mask-image: radial-gradient(70% 60% at 50% 40%, #000, transparent 75%); }
+  .hero__ghost { position: absolute; right: -6%; top: 4%; width: min(560px, 52vw); z-index: -1; opacity: .08; color: #fff; }
+  .hero .wrap { position: relative; color: #f2fbf8; }
+  .hero .eyebrow { color: var(--brass-soft); }
+  .hero h1 { font-size: clamp(38px, 6.4vw, 74px); font-weight: 500; margin: 18px 0 6px; color: #ffffff; }
+  .hero h1 .rot { display: inline-block; }
+  .hero__urdu { font-family: var(--urdu); font-size: clamp(20px, 3.2vw, 30px); line-height: 2.1; color: var(--brass-soft); direction: rtl; margin-top: 2px; }
+  .hero p.lede { color: #cfe6e0; margin: 20px 0 0; }
+  .hero__cta { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 34px; }
+  .hero__card {
+    position: absolute; right: clamp(16px, 4vw, 48px); bottom: -44px; width: 300px; padding: 20px 22px;
+    border-radius: var(--r); background: var(--glass-bg); border: 0.5px solid var(--glass-brd);
+    -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%);
+    box-shadow: var(--glass-shadow); color: var(--ink);
+  }
+  .hero__card .k { font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--brass-ink); }
+  .hero__card .v { font-family: var(--serif); font-size: 21px; margin-top: 4px; }
+  .hero__card .s { font-size: 13.5px; color: var(--ink-soft); margin-top: 2px; }
+  @media (max-width: 780px) { .hero__card { position: static; width: auto; margin-top: 40px; } }
+
+  /* ============ marquee stats ============ */
+  .stats { background: var(--surface); border-block: 0.5px solid var(--line); }
+  .stats .wrap { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; }
+  .stat { padding: 30px 20px; text-align: center; border-left: 0.5px solid var(--line); }
+  .stat:first-child { border-left: 0; }
+  .stat b { display: block; font-family: var(--serif); font-size: clamp(26px, 3.4vw, 36px); color: var(--brand-ink); }
+  .stat span { font-size: 13px; color: var(--ink-soft); letter-spacing: 0.02em; }
+  @media (max-width: 720px) { .stats .wrap { grid-template-columns: repeat(2, 1fr); } .stat:nth-child(3) { border-left: 0; } .stat:nth-child(odd){ border-left: 0; } .stat { border-top: 0.5px solid var(--line); } .stat:nth-child(-n+2){ border-top: 0; } }
+
+  /* ============ pages / routing ============ */
+  .page-head { position: relative; padding: 126px 0 46px; overflow: hidden;
+    background: radial-gradient(60% 120% at 15% 0%, #1c6f66 0%, transparent 60%), linear-gradient(160deg, #0c332f, #0a2523); color: #f2fbf8; }
+  .page-head::after { content: ""; position: absolute; inset: 0; opacity: .4;
+    background-image: radial-gradient(rgba(255,255,255,0.10) 1px, transparent 1.4px); background-size: 24px 24px;
+    -webkit-mask-image: linear-gradient(#000, transparent 92%); mask-image: linear-gradient(#000, transparent 92%); }
+  .page-head .wrap { position: relative; }
+  .page-head .eyebrow { color: var(--brass-soft); }
+  .page-head h1 { font-size: clamp(31px, 5.2vw, 50px); color: #fff; margin: 10px 0 12px; }
+  .page-head .lede { color: #cfe6e0; }
+  .nav-links a.active { color: var(--ink); }
+  .nav-links a.active::after { transform: scaleX(1); }
+  .cta-row { display: flex; justify-content: space-between; align-items: center; gap: 30px 44px; flex-wrap: wrap; }
+  .cta-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+  /* ============ generic section ============ */
+  section.band { padding: clamp(72px, 10vw, 120px) 0; }
+  .page-head + section.band { padding-top: clamp(46px, 6vw, 72px); }
+  .sec-head { max-width: 62ch; margin-bottom: 44px; }
+  .sec-head h2 { font-size: clamp(30px, 4.4vw, 46px); margin: 12px 0 14px; }
+
+  /* about */
+  .about-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 56px; align-items: start; }
+  .about-figure { border-radius: var(--r-lg); overflow: hidden; box-shadow: var(--shadow-lg); border: 0.5px solid var(--line); }
+  .values { display: grid; gap: 2px; margin-top: 26px; background: var(--line); border-radius: var(--r); overflow: hidden; border: 0.5px solid var(--line); }
+  .value { background: var(--surface); padding: 18px 20px; display: flex; gap: 14px; align-items: flex-start; transition: background .25s; }
+  .value:hover { background: var(--surface-2); }
+  .value svg { width: 22px; height: 22px; flex: none; color: var(--brand-ink); margin-top: 2px; }
+  .value b { font-family: var(--sans); font-weight: 700; font-size: 15px; }
+  .value p { font-size: 14px; color: var(--ink-soft); }
+  @media (max-width: 860px) { .about-grid { grid-template-columns: 1fr; gap: 34px; } }
+
+  /* academics cards */
+  .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .prog {
+    position: relative; background: var(--surface); border: 0.5px solid var(--line); border-radius: var(--r-lg);
+    padding: 24px 22px 22px; overflow: hidden; transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s, border-color .35s;
+  }
+  .prog:hover { transform: translateY(-8px); box-shadow: var(--shadow-lg); border-color: transparent; }
+  .prog__badge { min-width: 46px; height: 34px; padding: 0 13px; border-radius: 999px; display: inline-grid; place-items: center; background: var(--brand); color: #eafffb; font-family: var(--serif); font-size: 15px; letter-spacing: 0.02em; }
+  .prog h3 { font-size: 21px; margin: 16px 0 7px; }
+  .prog p { font-size: 14px; color: var(--ink-soft); }
+  .prog__meta { margin-top: 16px; padding-top: 14px; border-top: 0.5px solid var(--line); font-size: 12.5px; color: var(--ink-faint); letter-spacing: 0.02em; }
+  .prog__glow { position: absolute; inset: auto -30% -60% -30%; height: 160px; background: radial-gradient(closest-side, var(--brass-soft), transparent); opacity: 0; transition: opacity .35s; }
+  .prog:hover .prog__glow { opacity: .5; }
+  @media (max-width: 980px) { .cards { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 540px) { .cards { grid-template-columns: 1fr; } }
+
+  /* admissions */
+  .adm { background: var(--brand); color: #e7fbf6; }
+  .adm .eyebrow { color: var(--brass-soft); }
+  .adm h2 { color: #fff; }
+  .adm .lede { color: #bfe0d9; }
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 44px; counter-reset: s; }
+  .step { background: rgba(255,255,255,0.06); border: 0.5px solid rgba(255,255,255,0.14); border-radius: var(--r); padding: 22px 18px; transition: background .25s, transform .25s; }
+  .step:hover { background: rgba(255,255,255,0.11); transform: translateY(-4px); }
+  .step::before { counter-increment: s; content: counter(s, decimal-leading-zero); font-family: var(--serif); font-size: 15px; color: var(--brass-soft); }
+  .step b { display: block; font-family: var(--sans); font-weight: 700; font-size: 16px; margin: 8px 0 5px; color: #fff; }
+  .step p { font-size: 13.5px; color: #bfe0d9; }
+  .adm__row { display: flex; flex-wrap: wrap; gap: 30px 60px; margin-top: 44px; align-items: center; }
+  .adm__fact b { font-family: var(--serif); font-size: 22px; color: #fff; display: block; }
+  .adm__fact span { font-size: 13px; color: #bfe0d9; }
+  @media (max-width: 900px) { .steps { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 460px) { .steps { grid-template-columns: 1fr; } }
+
+  /* scholarship */
+  .schol-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 50px; align-items: center; }
+  .schol-card { background: var(--surface); border: 0.5px solid var(--line); border-radius: var(--r-lg); padding: 30px; box-shadow: var(--shadow-sm); position: relative; overflow: hidden; }
+  .schol-card::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 5px; background: linear-gradient(var(--brass), var(--brand-bright)); }
+  .schol-card h3 { font-size: 24px; margin-bottom: 6px; }
+  .ribbon { display: inline-flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--brass-ink); }
+  @media (max-width: 860px) { .schol-grid { grid-template-columns: 1fr; gap: 30px; } }
+
+  /* news */
+  .news-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .post { background: var(--surface); border: 0.5px solid var(--line); border-radius: var(--r-lg); overflow: hidden; transition: transform .32s cubic-bezier(.2,.8,.2,1), box-shadow .32s; display: flex; flex-direction: column; }
+  .post:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+  .post__img { aspect-ratio: 16/10; position: relative; }
+  .post__body { padding: 20px; display: flex; flex-direction: column; gap: 9px; flex: 1; }
+  .post__chips { display: flex; gap: 8px; align-items: center; font-size: 12px; }
+  .chip { padding: 3px 10px; border-radius: 999px; background: var(--surface-2); color: var(--ink-soft); font-weight: 600; letter-spacing: 0.02em; }
+  .chip--date { background: transparent; color: var(--ink-faint); padding-left: 0; }
+  .post h3 { font-size: 19px; }
+  .post p { font-size: 14px; color: var(--ink-soft); }
+  .post__more { margin-top: auto; font-family: var(--sans); font-weight: 600; font-size: 13.5px; color: var(--brand-ink); display: inline-flex; align-items: center; gap: 6px; }
+  .post__more svg { width: 14px; transition: transform .25s; } .post:hover .post__more svg { transform: translateX(3px); }
+  @media (max-width: 940px) { .news-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 600px) { .news-grid { grid-template-columns: 1fr; } }
+
+  /* gallery carousel */
+  .gal { position: relative; }
+  .gal__view { overflow: hidden; border-radius: var(--r-xl); border: 0.5px solid var(--line); box-shadow: var(--shadow-lg); }
+  .gal__track { display: flex; transition: transform .6s cubic-bezier(.6,0,.1,1); }
+  .slide { min-width: 100%; position: relative; aspect-ratio: 21/9; }
+  .slide__cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 34px 26px; color: #fff;
+    background: linear-gradient(to top, rgba(6,18,15,0.72), transparent); }
+  .slide__cap .eyebrow { color: var(--brass-soft); }
+  .slide__cap h3 { font-size: clamp(22px, 3.4vw, 34px); margin-top: 6px; color: #fff; }
+  .gal__btn { position: absolute; top: 50%; transform: translateY(-50%); width: 48px; height: 48px; border-radius: 999px;
+    background: var(--glass-bg); border: 0.5px solid var(--glass-brd); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+    display: grid; place-items: center; color: var(--ink); box-shadow: var(--glass-shadow); transition: transform .25s, background .25s; z-index: 3; }
+  .gal__btn:hover { transform: translateY(-50%) scale(1.08); }
+  .gal__btn--prev { left: 16px; } .gal__btn--next { right: 16px; }
+  .gal__dots { display: flex; justify-content: center; gap: 9px; margin-top: 20px; }
+  .gal__dots button { width: 8px; height: 8px; border-radius: 999px; background: var(--line-strong); transition: width .3s, background .3s; }
+  .gal__dots button[aria-current="true"] { width: 26px; background: var(--brass); }
+  @media (max-width: 640px) { .slide { aspect-ratio: 4/3; } .gal__btn { display: none; } }
+
+  /* events */
+  .events { display: grid; gap: 2px; background: var(--line); border-radius: var(--r); overflow: hidden; border: 0.5px solid var(--line); }
+  .ev { background: var(--surface); display: grid; grid-template-columns: 132px 1fr auto; gap: 20px; align-items: center; padding: 18px 22px; transition: background .22s; }
+  .ev:hover { background: var(--surface-2); }
+  .ev__date { font-family: var(--serif); font-size: 15px; color: var(--brand-ink); }
+  .ev__t b { font-family: var(--sans); font-weight: 700; font-size: 15.5px; }
+  .ev__t span { font-size: 13.5px; color: var(--ink-soft); }
+  .ev__tag { font-size: 11.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--brass-ink); }
+  @media (max-width: 620px) { .ev { grid-template-columns: 1fr; gap: 4px; } .ev__tag { justify-self: start; } }
+
+  /* contact */
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 44px; }
+  .contact-list { display: grid; gap: 18px; }
+  .cl { display: flex; gap: 14px; align-items: flex-start; }
+  .cl svg { width: 20px; flex: none; color: var(--brand-ink); margin-top: 3px; }
+  .cl b { font-family: var(--sans); font-weight: 700; font-size: 14px; display: block; }
+  .cl a, .cl span { color: var(--ink-soft); font-size: 15px; }
+  .cl a:hover { color: var(--brand-ink); }
+  .map { border-radius: var(--r-lg); overflow: hidden; border: 0.5px solid var(--line); box-shadow: var(--shadow-sm); background: var(--surface-2); min-height: 260px; position: relative; }
+  .form { display: grid; gap: 14px; margin-top: 22px; }
+  .field { display: grid; gap: 6px; }
+  .field > span { font-size: 12.5px; font-weight: 700; letter-spacing: 0.04em; color: var(--ink-soft); text-transform: uppercase; }
+  .field input, .field select, .field textarea {
+    font: inherit; font-size: 15px; padding: 12px 14px; border-radius: var(--r-sm); border: 1.5px solid var(--line-strong);
+    background: var(--surface); color: var(--ink); transition: border-color .2s; width: 100%;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--brand-bright); }
+  @media (max-width: 820px) { .contact-grid { grid-template-columns: 1fr; gap: 30px; } }
+
+  /* footer */
+  footer { background: var(--brand-deep); color: #bfe0d9; padding: 64px 0 30px; }
+  footer a:hover { color: #fff; }
+  .foot-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 34px; }
+  .foot-grid h4 { font-family: var(--sans); font-weight: 700; font-size: 12.5px; letter-spacing: 0.12em; text-transform: uppercase; color: #7fb8ad; margin-bottom: 14px; }
+  .foot-grid ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 9px; font-size: 14px; }
+  .foot-motto { font-family: var(--serif); font-style: italic; font-size: 17px; color: #e7fbf6; margin-top: 12px; max-width: 34ch; }
+  .foot-bottom { margin-top: 46px; padding-top: 22px; border-top: 1px solid rgba(255,255,255,0.12); display: flex; flex-wrap: wrap; gap: 12px 28px; justify-content: space-between; font-size: 12.5px; color: #6ea79c; }
+  .foot-disc { max-width: 60ch; }
+  @media (max-width: 820px) { .foot-grid { grid-template-columns: 1fr 1fr; } }
+
+  /* ============ PORTAL ============ */
+  #portal { display: none; min-height: 100vh; position: relative; isolation: isolate; }
+  body.portal-open { overflow: hidden; }
+  body.portal-open #site { display: none; }
+  body.portal-open #portal { display: block; }
+  .pf-bg { position: fixed; inset: 0; z-index: -1; background:
+      radial-gradient(50% 50% at 15% 12%, #1c6f66, transparent 55%),
+      radial-gradient(45% 55% at 88% 8%, #7a5a1f, transparent 50%),
+      radial-gradient(60% 60% at 75% 100%, #0f4a44, transparent 55%),
+      linear-gradient(160deg, #0b2a27, #081714); }
+  .pf-bg::after { content: ""; position: absolute; inset: 0; background-image: radial-gradient(rgba(255,255,255,0.07) 1px, transparent 1.4px); background-size: 30px 30px; }
+  .p-shell { max-width: 1180px; margin: 0 auto; padding: 22px clamp(14px, 3vw, 30px) 60px; }
+  .p-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    padding: 12px 16px; border-radius: 18px; background: var(--glass-bg); border: 0.5px solid var(--glass-brd);
+    -webkit-backdrop-filter: blur(22px) saturate(180%); backdrop-filter: blur(22px) saturate(180%); box-shadow: var(--glass-shadow); color: var(--ink); }
+  .p-top .brandmark .wm { font-size: 16px; }
+  .p-roles { display: flex; gap: 4px; background: var(--surface-2); padding: 3px; border-radius: 12px; }
+  .p-roles button { padding: 7px 14px; border-radius: 9px; font-size: 13px; font-weight: 600; color: var(--ink-soft); }
+  .p-roles button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: var(--shadow-sm); }
+
+  .p-login { max-width: 400px; margin: 8vh auto 0; padding: 34px; border-radius: var(--r-lg);
+    background: var(--glass-bg); border: 0.5px solid var(--glass-brd);
+    -webkit-backdrop-filter: blur(26px) saturate(180%); backdrop-filter: blur(26px) saturate(180%);
+    box-shadow: var(--glass-shadow); color: var(--ink); text-align: center; }
+  .p-login .crest { width: 52px; height: 52px; margin: 0 auto 14px; }
+  .p-login h2 { font-size: 24px; }
+  .p-login .demo-note { font-size: 12.5px; color: var(--ink-faint); margin-top: 6px; }
+  .p-login .form { margin-top: 20px; text-align: left; }
+  .p-login .p-roles { margin: 4px 0 4px; justify-content: center; }
+
+  .p-app { margin-top: 20px; display: none; }
+  .p-app.on { display: block; }
+  .p-hi { color: #eafff9; margin: 22px 4px 18px; }
+  .p-hi h1 { font-size: clamp(24px, 4vw, 33px); color: #fff; }
+  .p-hi p { color: #bfe0d9; font-size: 14.5px; margin-top: 4px; }
+
+  .p-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; }
+  .glass-card { grid-column: span 4; background: var(--glass-bg); border: 0.5px solid var(--glass-brd);
+    -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%);
+    box-shadow: var(--glass-shadow); border-radius: var(--r-lg); padding: 22px; color: var(--ink);
+    transition: transform .3s cubic-bezier(.2,.8,.2,1); }
+  .glass-card:hover { transform: translateY(-4px); }
+  .gc-6 { grid-column: span 6; } .gc-8 { grid-column: span 8; } .gc-12 { grid-column: span 12; }
+  .gc-h { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+  .gc-h b { font-family: var(--sans); font-weight: 700; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-soft); }
+  @media (max-width: 900px) { .glass-card, .gc-6, .gc-8 { grid-column: span 12; } }
+
+  /* attendance ring */
+  .ring-wrap { display: flex; align-items: center; gap: 20px; }
+  .ring { --v: 94; width: 116px; height: 116px; border-radius: 999px; flex: none;
+    background: conic-gradient(var(--good) calc(var(--v) * 1%), var(--surface-2) 0); display: grid; place-items: center;
+    transition: background 1s cubic-bezier(.4,0,.1,1); }
+  .ring::after { content: ""; position: absolute; }
+  .ring i { width: 84px; height: 84px; border-radius: 999px; background: var(--surface); display: grid; place-items: center; font-family: var(--serif); font-size: 26px; font-style: normal; }
+  .att-legend { display: grid; gap: 6px; font-size: 13px; color: var(--ink-soft); }
+  .att-legend span::before { content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 3px; margin-right: 8px; vertical-align: 1px; }
+  .att-legend .g::before { background: var(--good); } .att-legend .a::before { background: var(--bad); } .att-legend .l::before { background: var(--warn); }
+  .att-month { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 16px; }
+  .att-month i { width: 15px; height: 15px; border-radius: 4px; background: var(--good); }
+  .att-month i.x { background: var(--bad); } .att-month i.v { background: var(--warn); } .att-month i.o { background: var(--surface-2); }
+
+  /* results */
+  .res-row { display: grid; grid-template-columns: 1fr auto auto; gap: 12px; align-items: center; padding: 10px 0; border-top: 0.5px solid var(--line); font-size: 14.5px; }
+  .res-row:first-of-type { border-top: 0; }
+  .res-bar { height: 6px; border-radius: 3px; background: var(--surface-2); overflow: hidden; grid-column: 1 / -1; }
+  .res-bar > i { display: block; width: 0; height: 100%; background: linear-gradient(90deg, var(--brand-bright), var(--brass)); border-radius: 3px; transition: width 1s cubic-bezier(.4,0,.1,1); }
+  .grade { font-weight: 700; font-variant-numeric: tabular-nums; }
+  .res-foot { margin-top: 14px; display: flex; justify-content: space-between; align-items: baseline; }
+  .res-foot b { font-family: var(--serif); font-size: 28px; color: var(--brand-ink); }
+
+  /* notifications */
+  .notif { display: grid; gap: 2px; }
+  .nrow { display: flex; gap: 12px; padding: 12px 4px; border-top: 0.5px solid var(--line); cursor: pointer; transition: background .2s; border-radius: 8px; }
+  .nrow:first-child { border-top: 0; }
+  .nrow:hover { background: var(--surface-2); }
+  .nrow .dot { width: 8px; height: 8px; border-radius: 999px; background: var(--brass); margin-top: 7px; flex: none; transition: opacity .2s; }
+  .nrow.read .dot { opacity: 0; }
+  .nrow .nt { font-weight: 600; font-size: 14.5px; }
+  .nrow .nm { font-size: 13px; color: var(--ink-soft); }
+  .nrow .nd { font-size: 11.5px; color: var(--ink-faint); margin-top: 3px; }
+
+  /* timetable */
+  .tt { display: grid; gap: 8px; }
+  .tt-row { display: grid; grid-template-columns: 64px 1fr; gap: 12px; font-size: 14px; align-items: center; }
+  .tt-row .tm { font-variant-numeric: tabular-nums; color: var(--ink-faint); font-size: 12.5px; }
+  .tt-row .sub { background: var(--surface-2); padding: 8px 12px; border-radius: 8px; font-weight: 600; }
+  .tt-row.now .sub { background: var(--brand); color: #eafff9; }
+
+  /* admin bits */
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .kpi { background: var(--surface-2); border-radius: 14px; padding: 16px; }
+  .kpi b { font-family: var(--serif); font-size: 28px; color: var(--brand-ink); display: block; }
+  .kpi span { font-size: 12px; color: var(--ink-soft); }
+  @media (max-width: 720px) { .kpis { grid-template-columns: repeat(2, 1fr); } }
+  .roster { display: grid; gap: 2px; max-height: 320px; overflow-y: auto; }
+  .stu { display: flex; align-items: center; justify-content: space-between; padding: 10px 6px; border-top: 0.5px solid var(--line); }
+  .stu:first-child { border-top: 0; }
+  .stu .who { display: flex; align-items: center; gap: 10px; font-size: 14.5px; }
+  .av { width: 30px; height: 30px; border-radius: 999px; background: linear-gradient(135deg, var(--brand-bright), var(--brass)); color: #fff; display: grid; place-items: center; font-size: 12px; font-weight: 700; }
+  .att-seg { display: flex; gap: 3px; background: var(--surface-2); border-radius: 9px; padding: 3px; }
+  .att-seg button { padding: 5px 10px; border-radius: 6px; font-size: 12px; font-weight: 600; color: var(--ink-faint); }
+  .att-seg button.p[data-on] { background: var(--good); color: #fff; }
+  .att-seg button.a[data-on] { background: var(--bad); color: #fff; }
+  .att-seg button.l[data-on] { background: var(--warn); color: #fff; }
+
+  .toast { position: fixed; left: 50%; bottom: 26px; translate: -50% 20px; opacity: 0;
+    background: var(--brand-deep); color: #eafff9; padding: 13px 20px; border-radius: 999px; font-size: 14px; font-weight: 600;
+    box-shadow: var(--shadow-lg); z-index: 300; transition: opacity .3s, translate .3s; pointer-events: none; }
+  .toast.show { opacity: 1; translate: -50% 0; }
+
+  /* mobile nav */
+  @media (max-width: 940px) {
+    .nav-links { position: fixed; inset: 64px 12px auto 12px; flex-direction: column; align-items: stretch; gap: 2px;
+      background: var(--glass-bg); -webkit-backdrop-filter: blur(24px) saturate(180%); backdrop-filter: blur(24px) saturate(180%);
+      border: 0.5px solid var(--glass-brd); border-radius: var(--r); padding: 10px; box-shadow: var(--glass-shadow);
+      transform: translateY(-12px); opacity: 0; pointer-events: none; transition: .28s; }
+    .nav-links.open { transform: none; opacity: 1; pointer-events: auto; }
+    .nav-links a { padding: 12px 14px; font-size: 16px; }
+    .nav-links a::after { display: none; }
+    .nav-burger { display: grid; place-items: center; }
+  }
+
+  .noscroll-hint { display: none; }
+</style>
+
+<div id="site">
+  <!-- ===== NAV ===== -->
+  <nav class="nav" id="nav">
+    <a class="brandmark" href="#/" aria-label="Saint Johns Jacobabad — home">
+      <svg class="crest" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <path d="M24 2l19 7v13c0 12-8 20-19 24C13 42 5 34 5 22V9l19-7z" fill="#0f3d3a"/>
+        <path d="M24 2l19 7v13c0 12-8 20-19 24C13 42 5 34 5 22V9l19-7z" stroke="#b9822a" stroke-width="1.4"/>
+        <text x="24" y="30" text-anchor="middle" font-family="Newsreader, serif" font-size="18" fill="#ecd7a8" font-weight="600">SJ</text>
+      </svg>
+      <span class="wm">Saint Johns<small>Grammar Schools &amp; Colleges · Jacobabad</small></span>
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="#/about">About</a>
+      <a href="#/academics">Academics</a>
+      <a href="#/admissions">Admissions</a>
+      <a href="#/scholarship">Scholarship</a>
+      <a href="#/news">News</a>
+      <a href="#/life">Campus Life</a>
+      <a href="#/contact">Contact</a>
+    </div>
+    <div class="nav-right">
+      <button class="theme-toggle" id="themeBtn" aria-label="Switch colour theme" title="Theme">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4 12H2M22 12h-2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/></svg>
+      </button>
+      <button class="btn btn--dark btn--sm" data-portal-open>Portal</button>
+      <button class="nav-burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span></button>
+    </div>
+  </nav>
+
+  <span id="top"></span>
+
+  <main id="pages">
+  <div class="page" data-page="home">
+
+  <!-- ===== HERO ===== -->
+  <header class="hero">
+    <div class="hero__bg" aria-hidden="true"></div>
+    <svg class="hero__ghost" viewBox="0 0 200 200" aria-hidden="true"><text x="100" y="150" text-anchor="middle" font-family="Newsreader, serif" font-size="150" fill="currentColor" font-weight="600">SJ</text></svg>
+    <div class="wrap">
+      <p class="eyebrow">Jacobabad · Sindh · Pakistan</p>
+      <h1>My Lord, increase me <br>in <span class="rot" id="rotWord">knowledge</span>.</h1>
+      <p class="hero__urdu">رَبِّ زِدْنِي عِلْمًا</p>
+      <p class="lede">Saint Johns Group of Grammar Schools &amp; Colleges is a co-educational school and college on District Council Road, guiding students from Play Group to Class&nbsp;XII with discipline, character and academic ambition.</p>
+      <div class="hero__cta">
+        <a href="#/admissions" class="btn btn--primary">Admissions 2026–27
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a href="#/life" class="btn btn--ghost" style="color:#dff0eb;border-color:rgba(255,255,255,.35)">Take a tour</a>
+      </div>
+      <div class="hero__card reveal">
+        <div class="k">Session 2026–27</div>
+        <div class="v">Admissions open</div>
+        <div class="s">Play Group – XII · classes resume 3 August</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== STATS ===== -->
+  <div class="stats">
+    <div class="wrap">
+      <div class="stat reveal"><b>PG–XII</b><span>Play Group to Class XII</span></div>
+      <div class="stat reveal d1"><b>7.8k</b><span>community following</span></div>
+      <div class="stat reveal d2"><b>86%</b><span>families recommend us</span></div>
+      <div class="stat reveal d3"><b>1</b><span>flagship merit scholarship</span></div>
+    </div>
+  </div>
+
+  <!-- ===== HOME · about teaser ===== -->
+  <section class="band">
+    <div class="wrap">
+      <div class="about-grid">
+        <div class="reveal">
+          <p class="eyebrow">Our school</p>
+          <h2 style="font-size:clamp(28px,4vw,42px);margin:12px 0 14px">A grammar school with a college, rooted in Jacobabad</h2>
+          <p class="lede">Two connected wings under one name — the Grammar School (Play Group to Class&nbsp;X) and the College (XI–XII) — sharing a campus, a code of conduct, and a belief that every child can be taught to think clearly and act kindly.</p>
+          <a href="#/about" class="btn btn--ghost" style="margin-top:24px">More about us
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+        <div class="reveal d2"><div class="about-figure"><div class="ph" data-illus="campus" style="aspect-ratio:4/3" data-label="The campus" data-sub="District Council Road"></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== HOME · academics teaser ===== -->
+  <section class="band" style="background:var(--surface);border-block:0.5px solid var(--line)">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow">Academics</p>
+        <h2>One path, four stages</h2>
+        <p class="lede">A child can join at Play Group and leave for university twelve years later without ever changing schools.</p>
+      </div>
+      <div class="cards">
+        <article class="prog reveal"><div class="prog__glow"></div><div class="prog__badge">Aa</div><h3>Early Years</h3><p>Play Group, Nursery and K.G. — phonics, numbers, motor skills and a great deal of play, music and colour.</p><div class="prog__meta">Play Group · Nursery · KG</div></article>
+        <article class="prog reveal d1"><div class="prog__glow"></div><div class="prog__badge">I–V</div><h3>Primary</h3><p>English, Urdu, Sindhi, Mathematics, Science, Islamiat and General Knowledge with weekly reading and handwriting.</p><div class="prog__meta">Classes I to V</div></article>
+        <article class="prog reveal d2"><div class="prog__glow"></div><div class="prog__badge">VI–X</div><h3>Secondary</h3><p>Board preparation across Science and Arts groups, computer studies and structured test sessions toward Matric.</p><div class="prog__meta">Classes VI to X · Matric</div></article>
+        <article class="prog reveal d3"><div class="prog__glow"></div><div class="prog__badge">XI–XII</div><h3>College</h3><p>Intermediate in Pre-Medical, Pre-Engineering and Commerce, with career guidance for entry tests and admissions.</p><div class="prog__meta">Classes XI to XII</div></article>
+      </div>
+      <a href="#/academics" class="btn btn--ghost" style="margin-top:28px">Full curriculum
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </section>
+
+  <!-- ===== HOME · admissions band ===== -->
+  <section class="band adm">
+    <div class="wrap">
+      <div class="sec-head reveal" style="max-width:60ch">
+        <p class="eyebrow">Admissions</p>
+        <h2>Join us for the 2026–27 session</h2>
+        <p class="lede">Applications are open for every class from Play Group to XII. Seats in popular classes fill early — the sooner you enquire, the more choice of section and timing.</p>
+      </div>
+      <div class="adm__row reveal">
+        <div class="adm__fact"><b>3 August 2026</b><span>classes resume for the new session</span></div>
+        <div class="adm__fact"><b>Play Group – XII</b><span>every class currently accepting applications</span></div>
+        <a href="#/admissions" class="btn btn--primary">How to apply</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== HOME · news teaser ===== -->
+  <section class="band">
+    <div class="wrap">
+      <div class="sec-head reveal"><p class="eyebrow">Noticeboard</p><h2>Recent updates</h2></div>
+      <div class="news-grid" id="newsGridHome"></div>
+      <a href="#/news" class="btn btn--ghost" style="margin-top:28px">All updates
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </section>
+
+  <!-- ===== HOME · visit cta ===== -->
+  <section class="band" style="background:var(--surface);border-top:0.5px solid var(--line)">
+    <div class="wrap">
+      <div class="cta-row reveal">
+        <div>
+          <p class="eyebrow">Visit us</p>
+          <h2 style="font-size:clamp(26px,3.6vw,38px);margin:10px 0 8px">District Council Road, Jacobabad</h2>
+          <p class="lede">Near the Shaheed Benazir Bhutto Library — a short walk from the town centre.</p>
+        </div>
+        <div class="cta-actions">
+          <a href="tel:+92722655125" class="btn btn--dark">(0722) 655125</a>
+          <a href="#/contact" class="btn btn--ghost">Contact &amp; directions</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  </div><!-- /page:home -->
+
+  <!-- ========== PAGE · ABOUT ========== -->
+  <div class="page" data-page="about" hidden>
+    <div class="page-head"><div class="wrap">
+      <p class="eyebrow">Our school</p><h1>About the school</h1>
+      <p class="lede">A grammar school and college on District Council Road, Jacobabad — Play Group to Class XII, under one name and one code of conduct.</p>
+    </div></div>
+  <section class="band" id="about">
+    <div class="wrap">
+      <div class="about-grid">
+        <div class="reveal">
+          <p class="eyebrow">Ethos</p>
+          <h2 style="font-size:clamp(26px,3.6vw,38px);margin:12px 0 14px">A grammar school with a college, rooted in Jacobabad</h2>
+          <p class="lede">Two connected wings under one name — the <b>Grammar School</b> (Play Group to Class X) and the <b>College</b> (XI–XII) — sharing a campus, a code of conduct, and a belief that every child can be taught to think clearly and act kindly.</p>
+          <p style="margin-top:18px;color:var(--ink-soft)">The motto <span class="u-serif-it">“My Lord, increase me in knowledge”</span> sets the tone: study is worship, effort is rewarded, and results follow character. Our teachers meet regularly for training — most recently a workshop on classroom management — because how a subject is taught matters as much as the subject.</p>
+          <p style="margin-top:14px;font-size:14px;color:var(--ink-faint)">Among the educators and well-wishers who have joined us as guests: Dr.&nbsp;Ayaz&nbsp;Ali&nbsp;Qureshi and Dr.&nbsp;Ali&nbsp;Hyder&nbsp;Ghunio.</p>
+        </div>
+        <div class="reveal d2">
+          <div class="about-figure">
+            <div class="ph" data-illus="campus" style="aspect-ratio:4/3" data-label="The campus" data-sub="District Council Road"></div>
+          </div>
+          <div class="values">
+            <div class="value"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l2.5 5 5.5.8-4 3.9 1 5.5L12 21l-5 2.6 1-5.5-4-3.9 5.5-.8z"/></svg><div><b>Character first</b><p>Assemblies, discipline and service days build habits that outlast exams.</p></div></div>
+            <div class="value"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V5a2 2 0 012-2h11l3 3v13M4 19l3-3h13M4 19v2h16v-2"/></svg><div><b>Academic rigour</b><p>A full grammar-school curriculum through Matric, then Pre-Medical, Pre-Engineering and Commerce at college.</p></div></div>
+            <div class="value"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-4.35-9.5-8.5A5.5 5.5 0 0112 5a5.5 5.5 0 019.5 7.5C19 16.65 12 21 12 21z"/></svg><div><b>A wide school life</b><p>Fun fairs, national days, sports and K.G. activity days — childhood, not just schooling.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  </div><!-- /page:about -->
+
+  <!-- ========== PAGE · ACADEMICS ========== -->
+  <div class="page" data-page="academics" hidden>
+    <div class="page-head"><div class="wrap">
+      <p class="eyebrow">Academics</p><h1>Academics</h1>
+      <p class="lede">A full grammar-school curriculum from Play Group through Matric, then Intermediate at college.</p>
+    </div></div>
+  <section class="band" id="academics">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow">The journey</p>
+        <h2>One path, four stages</h2>
+        <p class="lede">A child can join at Play Group and leave for university twelve years later without ever changing schools.</p>
+      </div>
+      <div class="cards">
+        <article class="prog reveal"><div class="prog__glow"></div>
+          <div class="prog__badge">Aa</div><h3>Early Years</h3>
+          <p>Play Group, Nursery and K.G. Phonics, numbers, motor skills and a great deal of play, music and colour.</p>
+          <div class="prog__meta">Play Group · Nursery · KG</div>
+        </article>
+        <article class="prog reveal d1"><div class="prog__glow"></div>
+          <div class="prog__badge">I–V</div><h3>Primary</h3>
+          <p>English, Urdu, Sindhi, Mathematics, Science, Islamiat and General Knowledge with weekly reading and handwriting.</p>
+          <div class="prog__meta">Classes I to V</div>
+        </article>
+        <article class="prog reveal d2"><div class="prog__glow"></div>
+          <div class="prog__badge">VI–X</div><h3>Secondary</h3>
+          <p>Board preparation across Science and Arts groups, computer studies and structured test sessions toward Matric.</p>
+          <div class="prog__meta">Classes VI to X · Matric</div>
+        </article>
+        <article class="prog reveal d3"><div class="prog__glow"></div>
+          <div class="prog__badge">XI–XII</div><h3>College</h3>
+          <p>Intermediate in Pre-Medical, Pre-Engineering and Commerce, with career guidance for entry tests and admissions.</p>
+          <div class="prog__meta">Classes XI to XII · FSc / FA / I.Com</div>
+        </article>
+      </div>
+      <p class="reveal" style="margin-top:34px;max-width:64ch;color:var(--ink-soft)">Subjects across the school include English, Urdu, Sindhi, Mathematics, General Science, Islamiat, Pakistan Studies, Computer Studies and General Knowledge, with weekly reading, handwriting and structured test sessions. College groups follow the Board of Intermediate scheme in Pre-Medical, Pre-Engineering and Commerce.</p>
+    </div>
+  </section>
+  </div><!-- /page:academics -->
+
+  <!-- ========== PAGE · ADMISSIONS ========== -->
+  <div class="page" data-page="admissions" hidden>
+    <div class="page-head"><div class="wrap">
+      <p class="eyebrow">Admissions</p><h1>Admissions</h1>
+      <p class="lede">Open for every class from Play Group to XII for the 2026–27 session.</p>
+    </div></div>
+  <section class="band adm" id="admissions">
+    <div class="wrap">
+      <div class="sec-head reveal" style="max-width:60ch">
+        <p class="eyebrow">How it works</p>
+        <h2>Four steps to a place</h2>
+        <p class="lede">Seats in popular classes fill early — the sooner you enquire, the more choice of section and timing.</p>
+      </div>
+      <div class="steps reveal">
+        <div class="step"><b>Enquire</b><p>Send your child’s name, class and your phone number — or visit the school office.</p></div>
+        <div class="step"><b>Entry assessment</b><p>A short age-appropriate assessment in English, Maths and (for older classes) Science.</p></div>
+        <div class="step"><b>Parent meeting</b><p>A brief conversation with the coordinator about expectations on both sides.</p></div>
+        <div class="step"><b>Enrol</b><p>Complete the form, submit documents and collect the booklist and uniform details.</p></div>
+      </div>
+      <div class="adm__row reveal">
+        <div class="adm__fact"><b>3 August 2026</b><span>classes resume for the new session</span></div>
+        <div class="adm__fact"><b>Play Group – XII</b><span>every class currently accepting applications</span></div>
+        <div class="adm__fact"><b>Fee structure</b><span>shared on request at the school office</span></div>
+      </div>
+
+      <div class="reveal" style="margin-top:52px;max-width:560px;background:var(--surface);border-radius:var(--r-lg);padding:28px;box-shadow:var(--shadow-lg)">
+        <h2 style="font-size:24px;margin-bottom:6px">Start an enquiry</h2>
+        <p style="color:var(--ink-soft);font-size:14px">Leave your details and the school office will call you back. (Demo form — nothing is sent.)</p>
+        <form class="enquiry form" style="margin-top:18px">
+          <label class="field"><span>Student / parent name</span><input name="name" required autocomplete="name"></label>
+          <label class="field"><span>Class applying for</span><select name="class"><option>Play Group</option><option>Nursery / KG</option><option>Class I–V</option><option>Class VI–X</option><option>Class XI–XII</option></select></label>
+          <label class="field"><span>Phone number</span><input name="phone" inputmode="tel" required autocomplete="tel"></label>
+          <button class="btn btn--primary" type="submit" style="margin-top:4px">Request a call back</button>
+        </form>
+      </div>
+    </div>
+  </section>
+  </div><!-- /page:admissions -->
+
+  <!-- ========== PAGE · SCHOLARSHIP ========== -->
+  <div class="page" data-page="scholarship" hidden>
+    <div class="page-head"><div class="wrap">
+      <p class="eyebrow">Merit scholarship</p><h1>Scholarship</h1>
+      <p class="lede">Recognising outstanding effort with real support toward fees.</p>
+    </div></div>
+  <section class="band" id="scholarship">
+    <div class="wrap">
+      <div class="schol-grid">
+        <div class="reveal">
+          <p class="ribbon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="8" r="6"/><path d="M9 14l-2 8 5-3 5 3-2-8"/></svg> Merit scholarship</p>
+          <h2 style="font-size:clamp(26px,3.6vw,38px);margin:12px 0 14px">Shaheed Muhammad Akram Abro Scholarship</h2>
+          <p class="lede">An annual, merit-based award for students who perform outstandingly in a school-wide test — recognising effort with real support toward fees.</p>
+          <p style="margin-top:16px;color:var(--ink-soft)">The 2025 test was held in August and conducted successfully across sections; awardees were announced to families the same month. The programme runs every year and is open to enrolled students by class.</p>
+          <a href="#/contact" class="btn btn--dark" style="margin-top:22px">Register interest for next year</a>
+        </div>
+        <div class="schol-card reveal d2">
+          <div class="ph" data-illus="medal" style="aspect-ratio:16/10;border-radius:12px;margin-bottom:18px" data-label="Merit awards" data-sub="announced August"></div>
+          <h3>How it works</h3>
+          <ul style="margin:10px 0 0;padding-left:18px;color:var(--ink-soft);font-size:14.5px;line-height:1.8">
+            <li>One combined merit test, announced on the school page and noticeboard</li>
+            <li>Papers marked centrally; results shared with parents directly</li>
+            <li>Awards applied against tuition for the following terms</li>
+            <li>Recipients congratulated at Result Day</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+  </div><!-- /page:scholarship -->
+
+  <!-- ========== PAGE · NEWS ========== -->
+  <div class="page" data-page="news" hidden>
+    <div class="page-head"><div class="wrap">
+      <p class="eyebrow">Noticeboard</p><h1>News &amp; notices</h1>
+      <p class="lede">What has been happening on campus. Follow the school’s Facebook page for photos and video from each event.</p>
+    </div></div>
+  <section class="band" id="news">
+    <div class="wrap">
+      <div class="news-grid" id="newsGridFull"></div>
+      <div class="events reveal" style="margin-top:56px">
+        <div class="ev"><span class="ev__date">3 Aug 2026</span><div class="ev__t"><b>Session reopens</b><span>New academic year begins for all classes</span></div><span class="ev__tag">Calendar</span></div>
+        <div class="ev"><span class="ev__date">14 Aug 2026</span><div class="ev__t"><b>Independence Day</b><span>Flag hoisting, tableaux and national songs</span></div><span class="ev__tag">National day</span></div>
+        <div class="ev"><span class="ev__date">Dec 2026</span><div class="ev__t"><b>Annual Fun Fair</b><span>Stalls, performances and year-end celebration</span></div><span class="ev__tag">Signature event</span></div>
+        <div class="ev"><span class="ev__date">5 Feb 2027</span><div class="ev__t"><b>Kashmir Solidarity Day</b><span>Awareness walk and assembly</span></div><span class="ev__tag">National day</span></div>
+        <div class="ev"><span class="ev__date">Apr 2027</span><div class="ev__t"><b>Annual Result Day</b><span>Results, prizes and promotion to the next class</span></div><span class="ev__tag">Academic</span></div>
+      </div>
+    </div>
+  </section>
+  </div><!-- /page:news -->
+
+  <!-- ========== PAGE · CAMPUS LIFE ========== -->
+  <div class="page" data-page="life" hidden>
+    <div class="page-head"><div class="wrap">
+      <p class="eyebrow">Campus life</p><h1>A year at Saint Johns</h1>
+      <p class="lede">National days, the year-end Fun Fair, sports and activity days for the little ones — school as a place children want to be.</p>
+    </div></div>
+  <section class="band" id="life">
+    <div class="wrap">
+      <div class="gal reveal" id="gallery">
+        <div class="gal__view"><div class="gal__track" id="galTrack"></div></div>
+        <button class="gal__btn gal__btn--prev" id="galPrev" aria-label="Previous"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+        <button class="gal__btn gal__btn--next" id="galNext" aria-label="Next"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button>
+        <div class="gal__dots" id="galDots"></div>
+      </div>
+
+      <div class="events reveal" style="margin-top:44px">
+        <div class="ev"><span class="ev__date">3 Aug 2026</span><div class="ev__t"><b>Session reopens</b><span>New academic year begins for all classes</span></div><span class="ev__tag">Calendar</span></div>
+        <div class="ev"><span class="ev__date">14 Aug 2026</span><div class="ev__t"><b>Independence Day</b><span>Flag hoisting, tableaux and national songs</span></div><span class="ev__tag">National day</span></div>
+        <div class="ev"><span class="ev__date">Dec 2026</span><div class="ev__t"><b>Annual Fun Fair</b><span>Stalls, performances and year-end celebration</span></div><span class="ev__tag">Signature event</span></div>
+        <div class="ev"><span class="ev__date">5 Feb 2027</span><div class="ev__t"><b>Kashmir Solidarity Day</b><span>Awareness walk and assembly</span></div><span class="ev__tag">National day</span></div>
+        <div class="ev"><span class="ev__date">Apr 2027</span><div class="ev__t"><b>Annual Result Day</b><span>Results, prizes and promotion to the next class</span></div><span class="ev__tag">Academic</span></div>
+      </div>
+    </div>
+  </section>
+  </div><!-- /page:life -->
+
+  <!-- ========== PAGE · CONTACT ========== -->
+  <div class="page" data-page="contact" hidden>
+    <div class="page-head"><div class="wrap">
+      <p class="eyebrow">Visit &amp; contact</p><h1>Contact &amp; visit</h1>
+      <p class="lede">Come and see the school, or call the office — District Council Road, Jacobabad.</p>
+    </div></div>
+  <section class="band" id="contact">
+    <div class="wrap">
+      <div class="contact-grid">
+        <div class="reveal">
+          <div class="contact-list">
+            <div class="cl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-5.5-7-11a7 7 0 1114 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><div><b>Campus</b><span>District Council Road, near Shaheed Benazir Bhutto Library, Jacobabad, Sindh</span></div></div>
+            <div class="cl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L20 13l2 5v3a1 1 0 01-1 1A17 17 0 013 5a1 1 0 011-1z"/></svg><div><b>Phone</b><a href="tel:+92722655125">(0722) 655125</a></div></div>
+            <div class="cl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><div><b>Email</b><a href="mailto:saintjohnsjcd@gmail.com">saintjohnsjcd@gmail.com</a></div></div>
+            <div class="cl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><b>Office hours</b><span>Monday–Saturday, 8:00&nbsp;AM – 2:00&nbsp;PM · Ramzan timings announced separately</span></div></div>
+          </div>
+          <form class="enquiry form" style="margin-top:22px">
+            <label class="field"><span>Student / parent name</span><input name="name" required autocomplete="name"></label>
+            <label class="field"><span>Class applying for</span><select name="class"><option>Play Group</option><option>Nursery / KG</option><option>Class I–V</option><option>Class VI–X</option><option>Class XI–XII</option></select></label>
+            <label class="field"><span>Phone number</span><input name="phone" inputmode="tel" required autocomplete="tel"></label>
+            <button class="btn btn--primary" type="submit" style="margin-top:4px">Request a call back</button>
+          </form>
+          <p style="font-size:12.5px;color:var(--ink-faint);margin-top:10px">Demo form — nothing is actually sent.</p>
+        </div>
+        <div class="reveal d2">
+          <div class="map">
+            <svg viewBox="0 0 400 320" width="100%" height="100%" aria-label="Stylised map — District Council Road, Jacobabad">
+              <rect width="400" height="320" fill="var(--surface-2)"/>
+              <path d="M-10 210 L410 150" stroke="var(--line-strong)" stroke-width="16" fill="none"/>
+              <path d="M120 -10 L170 330" stroke="var(--line-strong)" stroke-width="10" fill="none"/>
+              <path d="M-10 60 L410 40" stroke="var(--line-strong)" stroke-width="7" fill="none"/>
+              <g transform="translate(210 150)">
+                <path d="M0 34c-12-14-20-24-20-36a20 20 0 1140 0c0 12-8 22-20 36z" fill="#b9822a"/>
+                <circle cx="0" cy="-2" r="7" fill="#fff"/>
+              </g>
+              <text x="210" y="205" text-anchor="middle" font-family="Public Sans, sans-serif" font-size="12" fill="var(--ink-soft)">Saint Johns · District Council Road</text>
+            </svg>
+          </div>
+          <p style="margin-top:14px;font-size:13.5px;color:var(--ink-faint)">The campus sits just off District Council Road beside the Shaheed Benazir Bhutto Library — a short walk from the town centre.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  </div><!-- /page:contact -->
+
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="wrap">
+      <div class="foot-grid">
+        <div>
+          <div class="brandmark" style="color:#eafff9">
+            <svg class="crest" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M24 2l19 7v13c0 12-8 20-19 24C13 42 5 34 5 22V9l19-7z" fill="#0e332f" stroke="#b9822a" stroke-width="1.4"/><text x="24" y="30" text-anchor="middle" font-family="Newsreader, serif" font-size="18" fill="#ecd7a8" font-weight="600">SJ</text></svg>
+            <span class="wm" style="font-family:var(--serif)">Saint Johns</span>
+          </div>
+          <p class="foot-motto">“My Lord, increase me in knowledge.”</p>
+        </div>
+        <div><h4>School</h4><ul><li><a href="#/about">About us</a></li><li><a href="#/academics">Academics</a></li><li><a href="#/scholarship">Scholarship</a></li><li><a href="#/life">Campus life</a></li></ul></div>
+        <div><h4>Admissions</h4><ul><li><a href="#/admissions">How to apply</a></li><li><a href="#/contact">Enquiry form</a></li><li><a href="#/news">Noticeboard</a></li></ul></div>
+        <div><h4>Contact</h4><ul><li><a href="tel:+92722655125">(0722) 655125</a></li><li><a href="mailto:saintjohnsjcd@gmail.com">saintjohnsjcd@gmail.com</a></li><li>Jacobabad, Sindh</li><li><a href="#/portal" data-portal-open>Student &amp; Admin Portal</a></li></ul></div>
+      </div>
+      <div class="foot-bottom">
+        <span>© 2026 Saint Johns Group of Grammar Schools &amp; Colleges, Jacobabad.</span>
+        <span class="foot-disc">Concept website design — not the school’s official website. For admissions and official information, please contact the school directly.</span>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- ============ PORTAL ============ -->
+<div id="portal" aria-hidden="true">
+  <div class="pf-bg" aria-hidden="true"></div>
+  <div class="p-shell">
+    <div class="p-top">
+      <span class="brandmark"><svg class="crest" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M24 2l19 7v13c0 12-8 20-19 24C13 42 5 34 5 22V9l19-7z" fill="#0f3d3a" stroke="#b9822a" stroke-width="1.4"/><text x="24" y="30" text-anchor="middle" font-family="Newsreader, serif" font-size="18" fill="#ecd7a8" font-weight="600">SJ</text></svg><span class="wm">Saint Johns Portal</span></span>
+      <div style="display:flex;align-items:center;gap:10px">
+        <div class="p-roles" id="roleSwitch" role="group" aria-label="Portal role">
+          <button data-role="student" aria-pressed="true">Student</button>
+          <button data-role="teacher" aria-pressed="false">Teacher</button>
+          <button data-role="admin" aria-pressed="false">Admin</button>
+        </div>
+        <button class="btn btn--ghost btn--sm" data-portal-close>Back to site</button>
+      </div>
+    </div>
+
+    <!-- login -->
+    <div class="p-login" id="pLogin">
+      <svg class="crest" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M24 2l19 7v13c0 12-8 20-19 24C13 42 5 34 5 22V9l19-7z" fill="#0f3d3a" stroke="#b9822a" stroke-width="1.4"/><text x="24" y="30" text-anchor="middle" font-family="Newsreader, serif" font-size="18" fill="#ecd7a8" font-weight="600">SJ</text></svg>
+      <h2>Sign in</h2>
+      <p class="demo-note">Design demo · any values work · no real accounts or data</p>
+      <form class="form" id="loginForm">
+        <div class="p-roles" id="loginRoles" role="group" aria-label="Sign in as">
+          <button type="button" data-role="student" aria-pressed="true">Student</button>
+          <button type="button" data-role="teacher" aria-pressed="false">Teacher</button>
+          <button type="button" data-role="admin" aria-pressed="false">Admin</button>
+        </div>
+        <div class="field"><label for="l-id">Roll no / Staff ID</label><input id="l-id" value="VII-B-24"></div>
+        <div class="field"><label for="l-pin">PIN</label><input id="l-pin" type="password" value="0000"></div>
+        <button class="btn btn--primary" type="submit" style="width:100%;justify-content:center">Enter portal</button>
+      </form>
+    </div>
+
+    <!-- app -->
+    <div class="p-app" id="pApp">
+      <div class="p-hi"><h1 id="pGreet">Assalam-o-Alaikum</h1><p id="pSub"></p></div>
+      <div class="p-grid" id="pBody"></div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<style>
+  /* illustrated scenes (drawn — no external images) */
+  .ph { position: relative; overflow: hidden; background: linear-gradient(135deg, var(--brand-bright), var(--brand-deep)); }
+  .ph .il { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .ph[data-label]::after { content: attr(data-label) " · " attr(data-sub); position: absolute; left: 16px; bottom: 14px; right: 16px;
+    color: #fff; font-family: var(--serif); font-size: 15px; text-shadow: 0 1px 12px rgba(0,0,0,.6); letter-spacing: .01em; z-index: 2; }
+  .slide .ph { width: 100%; height: 100%; }
+</style>
+
+<script>
+(function () {
+  "use strict";
+  var root = document.documentElement;
+  root.classList.add("js");
+  var store = {
+    get: function (k, d) { try { var v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+    set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  };
+
+  /* ---------- drawn scene illustrations (no external images) ---------- */
+  var ILLUS = {
+    campus: '<rect width="320" height="200" fill="#123f3b"/><rect y="150" width="320" height="50" fill="#0d322f"/><circle cx="272" cy="40" r="20" fill="#e7c98a" opacity="0.22"/><rect x="70" y="72" width="180" height="80" fill="#f2ead9"/><polygon points="58,72 160,34 262,72" fill="#c8912f"/><rect x="150" y="46" width="20" height="26" fill="#c8912f"/><path d="M150 46 q10 -18 20 0 z" fill="#e7c98a"/><rect x="159" y="28" width="2" height="18" fill="#0a2523"/><g fill="#1c6f66"><rect x="86" y="88" width="20" height="26"/><rect x="118" y="88" width="20" height="26"/><rect x="182" y="88" width="20" height="26"/><rect x="214" y="88" width="20" height="26"/></g><rect x="148" y="112" width="26" height="40" fill="#0f3d3a"/><rect x="38" y="118" width="6" height="34" fill="#7a5a1f"/><circle cx="41" cy="110" r="17" fill="#2f8f4e"/><rect x="256" y="58" width="3" height="52" fill="#c8912f"/><path d="M259 60 h26 v16 h-26z" fill="#01411C"/><rect x="259" y="60" width="7" height="16" fill="#f4f4f4"/>',
+    flag: '<rect width="320" height="200" fill="#0f3d3a"/><circle cx="58" cy="44" r="30" fill="#ffffff" opacity="0.07"/><rect x="150" y="24" width="5" height="132" fill="#c8912f"/><path d="M155 28 h86 v46 h-86z" fill="#01411C"/><rect x="155" y="28" width="22" height="46" fill="#f4f4f4"/><circle cx="206" cy="51" r="12" fill="#f4f4f4"/><circle cx="210" cy="51" r="10" fill="#01411C"/><path d="M219 43 l2.6 5 5.4 0.8 -4 4 1 5.4 -5 -2.6 -5 2.6 1 -5.4 -4 -4 5.4 -0.8z" fill="#f4f4f4"/><rect y="150" width="320" height="50" fill="#0a2523"/><g fill="#16544d"><circle cx="120" cy="140" r="9"/><rect x="114" y="148" width="12" height="18" rx="4"/></g><g fill="#1c6f66"><circle cx="150" cy="140" r="9"/><rect x="144" y="148" width="12" height="18" rx="4"/></g><g fill="#123f3b"><circle cx="180" cy="140" r="9"/><rect x="174" y="148" width="12" height="18" rx="4"/></g>',
+    exam: '<rect width="320" height="200" fill="#14403b"/><rect y="150" width="320" height="50" fill="#0d322f"/><circle cx="284" cy="30" r="15" fill="#f2ead9"/><path d="M284 30 v-8 M284 30 l6 4" stroke="#0a2523" stroke-width="2.5" stroke-linecap="round"/><g fill="#f2ead9"><rect x="34" y="98" width="56" height="9"/><rect x="128" y="98" width="56" height="9"/><rect x="222" y="98" width="56" height="9"/><rect x="58" y="140" width="56" height="9"/><rect x="150" y="140" width="56" height="9"/><rect x="242" y="140" width="56" height="9"/></g><g fill="#1c6f66"><circle cx="55" cy="86" r="9"/><circle cx="149" cy="86" r="9"/><circle cx="243" cy="86" r="9"/><circle cx="79" cy="128" r="9"/><circle cx="171" cy="128" r="9"/><circle cx="263" cy="128" r="9"/></g><g fill="#c8912f"><rect x="42" y="101" width="16" height="3"/><rect x="136" y="101" width="16" height="3"/><rect x="230" y="101" width="16" height="3"/></g>',
+    podium: '<rect width="320" height="200" fill="#0f3d3a"/><g><rect x="42" y="28" width="6" height="6" fill="#e7c98a"/><rect x="118" y="20" width="6" height="6" fill="#2f8f4e"/><rect x="214" y="32" width="6" height="6" fill="#c8912f"/><rect x="280" y="22" width="6" height="6" fill="#9ec6bf"/></g><rect y="170" width="320" height="30" fill="#0a2523"/><rect x="122" y="94" width="72" height="76" fill="#c8912f"/><rect x="56" y="120" width="64" height="50" fill="#1c6f66"/><rect x="196" y="132" width="64" height="38" fill="#16544d"/><text x="158" y="140" text-anchor="middle" font-family="Newsreader,serif" font-size="26" fill="#0a2523">1</text><text x="88" y="152" text-anchor="middle" font-family="Newsreader,serif" font-size="18" fill="#eafff9">2</text><text x="228" y="160" text-anchor="middle" font-family="Newsreader,serif" font-size="16" fill="#eafff9">3</text><g transform="translate(158 58)"><path d="M-12 -12 h24 v9 a12 12 0 0 1 -24 0 z" fill="#e7c98a"/><rect x="-3" y="-1" width="6" height="12" fill="#e7c98a"/><rect x="-10" y="11" width="20" height="5" fill="#c8912f"/></g>',
+    fair: '<rect width="320" height="200" fill="#123f3b"/><rect y="150" width="320" height="50" fill="#0d322f"/><path d="M10 22 Q160 58 310 22" stroke="#c8912f" stroke-width="2" fill="none"/><g><polygon points="40,28 52,28 46,42" fill="#e7c98a"/><polygon points="92,36 104,36 98,50" fill="#2f8f4e"/><polygon points="150,42 162,42 156,56" fill="#9ec6bf"/><polygon points="210,36 222,36 216,50" fill="#c8912f"/><polygon points="266,28 278,28 272,42" fill="#e7c98a"/></g><g><polygon points="46,150 46,108 104,108 104,150" fill="#f2ead9"/><polygon points="42,108 75,84 108,108" fill="#c8912f"/><rect x="62" y="120" width="26" height="30" fill="#1c6f66"/></g><g><polygon points="200,150 200,116 252,116 252,150" fill="#f2ead9"/><polygon points="196,116 226,92 256,116" fill="#2f8f4e"/></g><g><circle cx="150" cy="94" r="10" fill="#c8912f"/><circle cx="168" cy="102" r="9" fill="#9ec6bf"/><path d="M150 104 v16 M168 111 v12" stroke="#0a2523" stroke-width="1"/></g>',
+    sports: '<rect width="320" height="200" fill="#14403b"/><rect y="66" width="320" height="134" fill="#1c6f66"/><g stroke="#f2ead9" stroke-width="2" opacity="0.45"><path d="M0 98 h320"/><path d="M0 128 h320"/><path d="M0 160 h320"/></g><g fill="#f2ead9" transform="translate(150 116)"><circle cx="0" cy="-16" r="8"/><path d="M-2 -8 l12 8 -4 10 -10 -6z"/><path d="M6 4 l14 6 M-6 6 l-12 12 M2 12 l6 18 M-4 8 l-12 14" stroke="#f2ead9" stroke-width="5" stroke-linecap="round"/></g><circle cx="252" cy="150" r="10" fill="#c8912f"/><circle cx="58" cy="150" r="10" fill="#e7c98a"/>',
+    board: '<rect width="320" height="200" fill="#0f3d3a"/><rect y="160" width="320" height="40" fill="#0a2523"/><rect x="120" y="28" width="172" height="102" rx="4" fill="#f2ead9"/><g stroke="#1c6f66" stroke-width="3" stroke-linecap="round"><path d="M136 52 h92"/><path d="M136 70 h122"/><path d="M136 88 h72"/></g><path d="M150 108 l16 -14 8 8" stroke="#c8912f" stroke-width="3" fill="none"/><g fill="#c8912f" transform="translate(78 88)"><circle cx="0" cy="0" r="10"/><rect x="-9" y="10" width="18" height="36" rx="6"/></g><line x1="86" y1="94" x2="116" y2="78" stroke="#c8912f" stroke-width="4" stroke-linecap="round"/><g fill="#16544d"><rect x="150" y="150" width="16" height="12"/><rect x="186" y="150" width="16" height="12"/><rect x="222" y="150" width="16" height="12"/></g>',
+    medal: '<rect width="320" height="200" fill="#0f3d3a"/><g opacity="0.85" stroke="#1c6f66" stroke-width="3"><path d="M160 104 h60 M160 104 h-60 M160 104 l42 42 M160 104 l-42 42 M160 104 l42 -42 M160 104 l-42 -42 M160 104 v60 M160 104 v-60"/></g><path d="M144 38 l16 40 16 -40 -9 0 -7 18 -7 -18z" fill="#c8912f"/><circle cx="160" cy="114" r="34" fill="#e7c98a"/><circle cx="160" cy="114" r="26" fill="#c8912f"/><path d="M160 98 l5 10 11 1 -8 8 2 11 -10 -6 -10 6 2 -11 -8 -8 11 -1z" fill="#f2ead9"/>'
+  };
+  function illus(k) { return '<svg class="il" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">' + (ILLUS[k] || ILLUS.campus) + "</svg>"; }
+  var NEWSILL = { schol: "exam", indep: "flag", notice: "campus", result: "podium", fair: "fair", kg: "sports", train: "board", kashmir: "flag" };
+  var SLIDEILL = { "s-indep": "flag", "s-fair": "fair", "s-kg": "sports", "s-result": "podium", "s-kashmir": "flag", "s-schol": "exam" };
+  [].slice.call(document.querySelectorAll("[data-illus]")).forEach(function (d) { d.insertAdjacentHTML("afterbegin", illus(d.dataset.illus)); });
+
+  /* ---------- theme ---------- */
+  function applyTheme(t) {
+    if (t === "light" || t === "dark") root.setAttribute("data-theme", t); else root.removeAttribute("data-theme");
+    store.set("sj-theme", t || "auto");
+  }
+  applyTheme(store.get("sj-theme", "auto"));
+  document.getElementById("themeBtn").addEventListener("click", function () {
+    var cur = root.getAttribute("data-theme");
+    var isDark = cur === "dark" || (!cur && matchMedia("(prefers-color-scheme: dark)").matches);
+    applyTheme(isDark ? "light" : "dark");
+  });
+
+  /* ---------- nav ---------- */
+  var nav = document.getElementById("nav");
+  addEventListener("scroll", function () { nav.classList.toggle("scrolled", scrollY > 20); }, { passive: true });
+  var burger = document.getElementById("burger"), navLinks = document.getElementById("navLinks");
+  burger.addEventListener("click", function () {
+    var open = navLinks.classList.toggle("open");
+    burger.setAttribute("aria-expanded", String(open));
+  });
+  navLinks.addEventListener("click", function (e) { if (e.target.tagName === "A") navLinks.classList.remove("open"); });
+
+  /* ---------- page router (hash: #/, #/about … #/portal) ---------- */
+  var PAGES = ["home", "about", "academics", "admissions", "scholarship", "news", "life", "contact"];
+  var PTITLE = { home: "Saint Johns Jacobabad", about: "About", academics: "Academics", admissions: "Admissions", scholarship: "Scholarship", news: "News", life: "Campus Life", contact: "Contact" };
+  var pageEls = {};
+  PAGES.forEach(function (p) { pageEls[p] = document.querySelector('[data-page="' + p + '"]'); });
+  var navA = [].slice.call(navLinks.querySelectorAll("a"));
+
+  function showPage(name) {
+    if (PAGES.indexOf(name) < 0) name = "home";
+    PAGES.forEach(function (p) { if (pageEls[p]) pageEls[p].hidden = (p !== name); });
+    navA.forEach(function (a) { a.classList.toggle("active", a.getAttribute("href") === "#/" + name); });
+    var pg = pageEls[name];
+    if (pg && name !== "home") [].slice.call(pg.querySelectorAll(".reveal")).forEach(function (el) { el.classList.add("in"); });
+    document.title = name === "home" ? PTITLE.home : PTITLE[name] + " · Saint Johns Jacobabad";
+    navLinks.classList.remove("open");
+    try { window.scrollTo({ top: 0, behavior: "instant" }); } catch (e) { window.scrollTo(0, 0); }
+  }
+  function routeName() { return (location.hash || "").replace(/^#\/?/, ""); }
+  function route() {
+    var r = routeName();
+    if (r === "portal" || r.indexOf("portal/") === 0) { openPortalView(r); return; }
+    if (document.body.classList.contains("portal-open")) closePortalView();
+    showPage(r || "home");
+  }
+  addEventListener("hashchange", route);
+
+  /* ---------- reveal on scroll (failsafe visible) ---------- */
+  var revs = [].slice.call(document.querySelectorAll(".reveal"));
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (ents) {
+      ents.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
+    }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
+    revs.forEach(function (el) {
+      var r = el.getBoundingClientRect();
+      if (r.top < innerHeight * 0.92) el.classList.add("in"); else io.observe(el);
+    });
+    setTimeout(function () { revs.forEach(function (el) { el.classList.add("in"); }); }, 1600);
+  } else { revs.forEach(function (el) { el.classList.add("in"); }); }
+
+  /* ---------- hero rotating word ---------- */
+  var words = ["knowledge", "wisdom", "courage", "adab", "understanding"];
+  var rw = document.getElementById("rotWord"), wi = 0;
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    setInterval(function () {
+      wi = (wi + 1) % words.length;
+      rw.style.transition = "opacity .3s, transform .3s"; rw.style.opacity = "0"; rw.style.transform = "translateY(8px)";
+      setTimeout(function () { rw.textContent = words[wi]; rw.style.opacity = "1"; rw.style.transform = "none"; }, 300);
+    }, 2600);
+  }
+
+  /* ---------- news ---------- */
+  var NEWS = [
+    ["Scholarship", "22 Aug 2026", "Shaheed Muhammad Akram Abro Scholarship Test conducted successfully", "Papers sat across all sections; results shared with families the same week.", "schol"],
+    ["National day", "14 Aug 2026", "Celebrating the 79th Independence Day", "Flag hoisting, national songs and class tableaux across the campus.", "indep"],
+    ["Notice", "2 Aug 2026", "Session reopens Monday, 3 August", "Summer break ends — all classes resume on the regular timetable.", "notice"],
+    ["Academic", "15 Apr 2026", "Annual Result Day, Session 2025–26", "Results, prizes and promotion to the next class, with scholarship awardees congratulated.", "result"],
+    ["Campus life", "20 Dec 2025", "Year-end Fun Fair", "Food stalls, games and stage performances from Play Group to college.", "fair"],
+    ["Activity", "31 Jan 2026", "K.G. Section Games & Activity Day", "Races, music and group games for the youngest students.", "kg"],
+    ["Teachers", "9 Dec 2025", "Staff training: Classroom Management", "A full-day workshop for teaching staff, conducted by Gohar Publisher.", "train"],
+    ["National day", "5 Feb 2026", "Kashmir Solidarity Day", "An awareness walk from campus and a special assembly, covered by local media.", "kashmir"]
+  ].map(function (r) { return { cat: r[0], date: r[1], title: r[2], body: r[3], key: r[4] }; });
+  function newsCard(n) {
+    return '<article class="post reveal in"><div class="post__img ph">' + illus(NEWSILL[n.key]) + '</div>' +
+      '<div class="post__body"><div class="post__chips"><span class="chip">' + n.cat + '</span><span class="chip chip--date">' + n.date + '</span></div>' +
+      "<h3>" + n.title + "</h3><p>" + n.body + "</p>" +
+      '<span class="post__more">Read on Facebook <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></article>';
+  }
+  var gh = document.getElementById("newsGridHome"), gf = document.getElementById("newsGridFull");
+  if (gh) gh.innerHTML = NEWS.slice(0, 3).map(newsCard).join("");
+  if (gf) gf.innerHTML = NEWS.map(newsCard).join("");
+
+  /* ---------- gallery ---------- */
+  var SLIDES = [
+    ["s-indep", "14 August", "Independence Day tableaux"],
+    ["s-fair", "December", "The Annual Fun Fair"],
+    ["s-kg", "Activity day", "K.G. games and races"],
+    ["s-result", "April", "Result Day & prize distribution"],
+    ["s-kashmir", "5 February", "Kashmir Solidarity walk"],
+    ["s-schol", "August", "Scholarship merit test"]
+  ];
+  var track = document.getElementById("galTrack"), dots = document.getElementById("galDots"), gi = 0, timer;
+  track.innerHTML = SLIDES.map(function (s) {
+    return '<div class="slide ' + s[0] + '"><div class="ph">' + illus(SLIDEILL[s[0]]) + '</div><div class="slide__cap"><p class="eyebrow">' + s[1] + '</p><h3>' + s[2] + "</h3></div></div>";
+  }).join("");
+  dots.innerHTML = SLIDES.map(function (_, i) { return '<button aria-label="Slide ' + (i + 1) + '"' + (i === 0 ? ' aria-current="true"' : "") + "></button>"; }).join("");
+  var dotEls = [].slice.call(dots.children);
+  function go(n) {
+    gi = (n + SLIDES.length) % SLIDES.length;
+    track.style.transform = "translateX(" + (-gi * 100) + "%)";
+    dotEls.forEach(function (d, i) { d.setAttribute("aria-current", String(i === gi)); });
+  }
+  function auto() { clearInterval(timer); if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    timer = setInterval(function () { go(gi + 1); }, 4200); }
+  document.getElementById("galNext").addEventListener("click", function () { go(gi + 1); auto(); });
+  document.getElementById("galPrev").addEventListener("click", function () { go(gi - 1); auto(); });
+  dotEls.forEach(function (d, i) { d.addEventListener("click", function () { go(i); auto(); }); });
+  var galEl = document.getElementById("gallery");
+  galEl.addEventListener("mouseenter", function () { clearInterval(timer); });
+  galEl.addEventListener("mouseleave", auto);
+  auto();
+
+  /* ---------- enquiry forms (demo, no network) ---------- */
+  [].slice.call(document.querySelectorAll(".enquiry")).forEach(function (f) {
+    f.addEventListener("submit", function (e) {
+      e.preventDefault(); toast("Thank you — the school office will call you back.");
+      f.reset();
+    });
+  });
+
+  /* ---------- toast ---------- */
+  var toastEl = document.getElementById("toast"), tt;
+  function toast(msg) { toastEl.textContent = msg; toastEl.classList.add("show"); clearTimeout(tt); tt = setTimeout(function () { toastEl.classList.remove("show"); }, 2800); }
+
+  /* ================= PORTAL ================= */
+  var portal = document.getElementById("portal");
+  function openPortalView(r) {
+    document.body.classList.add("portal-open");
+    portal.setAttribute("aria-hidden", "false");
+    var m = (r || "").match(/^portal\/(student|teacher|admin)$/);
+    if (m) { role = m[1]; store.set("sj-role", role); authed = true; }
+    try { window.scrollTo({ top: 0, behavior: "instant" }); } catch (e) { window.scrollTo(0, 0); }
+    renderPortal();
+  }
+  function closePortalView() {
+    document.body.classList.remove("portal-open");
+    portal.setAttribute("aria-hidden", "true");
+  }
+  [].slice.call(document.querySelectorAll("[data-portal-open]")).forEach(function (b) { b.addEventListener("click", function (e) { e.preventDefault(); location.hash = "#/portal"; }); });
+  [].slice.call(document.querySelectorAll("[data-portal-close]")).forEach(function (b) { b.addEventListener("click", function (e) { e.preventDefault(); location.hash = "#/"; }); });
+  addEventListener("keydown", function (e) { if (e.key === "Escape" && document.body.classList.contains("portal-open")) location.hash = "#/"; });
+
+  var role = store.get("sj-role", "student");
+  var authed = false;
+
+  function setRole(r) {
+    role = r; store.set("sj-role", r);
+    syncRoleButtons("#roleSwitch", r); syncRoleButtons("#loginRoles", r);
+    if (authed) renderApp();
+  }
+  function syncRoleButtons(sel, r) {
+    var g = document.querySelector(sel); if (!g) return;
+    [].slice.call(g.children).forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.role === r)); });
+  }
+  document.getElementById("roleSwitch").addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) setRole(b.dataset.role); });
+  document.getElementById("loginRoles").addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) setRole(b.dataset.role); });
+  document.getElementById("loginForm").addEventListener("submit", function (e) { e.preventDefault(); authed = true; renderPortal(); toast("Signed in — demo portal"); });
+
+  function renderPortal() {
+    syncRoleButtons("#roleSwitch", role); syncRoleButtons("#loginRoles", role);
+    document.getElementById("roleSwitch").style.visibility = authed ? "visible" : "hidden";
+    document.getElementById("pLogin").style.display = authed ? "none" : "block";
+    document.getElementById("pApp").classList.toggle("on", authed);
+    if (authed) renderApp();
+  }
+
+  /* mock data */
+  var STUDENT = { name: "Ayesha Soomro", cls: "VII-B", roll: "24", att: 94 };
+  var SUBJECTS = [["English", 82], ["Urdu", 88], ["Sindhi", 79], ["Mathematics", 74], ["Science", 85], ["Islamiat", 91], ["Computer", 80]];
+  var TIMETABLE = [["08:00", "Assembly"], ["08:20", "Mathematics"], ["09:10", "English"], ["10:00", "Break"], ["10:20", "Science"], ["11:10", "Islamiat"], ["12:00", "Sindhi"]];
+  var ROSTER = ["Ali Raza","Ayesha Soomro","Bilal Khoso","Fatima Jatoi","Hamza Abro","Iqra Panhwar","Junaid Lashari","Kiran Baloch","Mahnoor Qureshi","Noman Shaikh","Rida Ghunio","Saad Odho","Sana Mirani","Umar Bhatti","Zoya Kalhoro"];
+  function baseNotifs() {
+    return [
+      { t: "Result Day — 15 April", m: "Annual results and prize distribution for Session 2025–26.", d: "2 weeks ago", read: false },
+      { t: "Fee reminder", m: "Second-term dues are payable by the 10th at the office.", d: "5 days ago", read: false },
+      { t: "Fun Fair forms", m: "Return the participation slip to your class teacher by Friday.", d: "3 days ago", read: true },
+      { t: "Scholarship test result", m: "Merit list is displayed on the noticeboard and shared with parents.", d: "1 day ago", read: false }
+    ];
+  }
+  function getNotifs() {
+    var extra = store.get("sj-notifs", []);
+    var read = store.get("sj-read", {});
+    var all = extra.concat(baseNotifs());
+    all.forEach(function (n, i) { if (read[n.t]) n.read = true; });
+    return all;
+  }
+
+  function renderApp() {
+    var body = document.getElementById("pBody"), greet = document.getElementById("pGreet"), sub = document.getElementById("pSub");
+    body.innerHTML = "";
+    if (role === "student") {
+      greet.textContent = "Assalam-o-Alaikum, " + STUDENT.name.split(" ")[0];
+      sub.textContent = "Class " + STUDENT.cls + " · Roll " + STUDENT.roll + " · Session 2025–26";
+      body.appendChild(cardAttendance());
+      body.appendChild(cardResults("gc-8"));
+      body.appendChild(cardNotifs("gc-6"));
+      body.appendChild(cardTimetable());
+      body.appendChild(cardFee());
+    } else if (role === "teacher") {
+      greet.textContent = "Class VII-B";
+      sub.textContent = "Form teacher view · " + ROSTER.length + " students · " + todayStr();
+      body.appendChild(cardMarkAttendance());
+      body.appendChild(cardClassSummary());
+      body.appendChild(cardNotifs("gc-12"));
+    } else {
+      greet.textContent = "School overview";
+      sub.textContent = "Administration · " + todayStr();
+      body.appendChild(cardKpis());
+      body.appendChild(cardPostNotif());
+      body.appendChild(cardAttendanceByClass());
+      body.appendChild(cardEnquiries());
+    }
+    // animate cards in
+    [].slice.call(body.children).forEach(function (c, i) {
+      c.style.opacity = 0; c.style.transform = "translateY(16px)";
+      setTimeout(function () { c.style.transition = "opacity .5s, transform .5s cubic-bezier(.2,.8,.2,1)"; c.style.opacity = 1; c.style.transform = "none"; }, 60 + i * 70);
+    });
+    // fill dynamic bits after paint
+    requestAnimationFrame(function () {
+      var ring = body.querySelector(".ring"); if (ring) ring.style.setProperty("--v", STUDENT.att);
+      [].slice.call(body.querySelectorAll(".res-bar > i")).forEach(function (el) { el.style.width = el.dataset.w + "%"; });
+      var abc = body.querySelectorAll("[data-abc]"); [].slice.call(abc).forEach(function (el) { el.style.width = el.dataset.abc + "%"; });
+    });
+  }
+
+  function el(html) { var d = document.createElement("div"); d.innerHTML = html.trim(); return d.firstChild; }
+  function todayStr() { return new Date().toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" }); }
+
+  function cardAttendance() {
+    var month = "";
+    for (var i = 0; i < 24; i++) { var c = (i === 5 || i === 16) ? "x" : (i === 9 ? "v" : ""); month += '<i class="' + c + '"></i>'; }
+    return el('<div class="glass-card"><div class="gc-h"><b>Attendance</b><span style="font-size:12px;color:var(--ink-faint)">This term</span></div>' +
+      '<div class="ring-wrap"><div class="ring" style="position:relative"><i>' + STUDENT.att + '%</i></div>' +
+      '<div class="att-legend"><span class="g">Present · 47 days</span><span class="a">Absent · 2 days</span><span class="l">Leave · 1 day</span></div></div>' +
+      '<div class="att-month">' + month + "</div></div>");
+  }
+  function cardResults(span) {
+    var total = SUBJECTS.reduce(function (a, s) { return a + s[1]; }, 0), pct = Math.round(total / SUBJECTS.length);
+    var rows = SUBJECTS.map(function (s) {
+      var g = s[1] >= 90 ? "A+" : s[1] >= 80 ? "A" : s[1] >= 70 ? "B" : "C";
+      return '<div class="res-row"><span>' + s[0] + '</span><span class="grade">' + s[1] + '</span><span class="grade" style="color:var(--brand-ink)">' + g + '</span>' +
+        '<div class="res-bar"><i data-w="' + s[1] + '"></i></div></div>';
+    }).join("");
+    return el('<div class="glass-card ' + (span || "gc-6") + '"><div class="gc-h"><b>Results</b><span style="font-size:12px;color:var(--ink-faint)">First Term 2025–26</span></div>' +
+      rows + '<div class="res-foot"><span style="font-size:13px;color:var(--ink-soft)">Overall</span><b>' + pct + '%</b></div></div>');
+  }
+  function cardNotifs(span) {
+    var list = getNotifs();
+    var rows = list.map(function (n) {
+      return '<div class="nrow' + (n.read ? " read" : "") + '" data-nt="' + esc(n.t) + '"><span class="dot"></span><div><div class="nt">' + n.t + '</div><div class="nm">' + n.m + '</div><div class="nd">' + n.d + "</div></div></div>";
+    }).join("");
+    var c = el('<div class="glass-card ' + (span || "gc-6") + '"><div class="gc-h"><b>Notifications</b><button style="font-size:12px;font-weight:600;color:var(--brand-ink)" data-readall>Mark all read</button></div><div class="notif">' + rows + "</div></div>");
+    c.querySelector(".notif").addEventListener("click", function (e) {
+      var r = e.target.closest(".nrow"); if (!r) return; r.classList.add("read");
+      var read = store.get("sj-read", {}); read[r.dataset.nt] = true; store.set("sj-read", read);
+    });
+    c.querySelector("[data-readall]").addEventListener("click", function () {
+      var read = store.get("sj-read", {}); getNotifs().forEach(function (n) { read[n.t] = true; }); store.set("sj-read", read);
+      [].slice.call(c.querySelectorAll(".nrow")).forEach(function (r) { r.classList.add("read"); });
+    });
+    return c;
+  }
+  function cardTimetable() {
+    var now = new Date().getHours();
+    var rows = TIMETABLE.map(function (t, i) {
+      var hr = parseInt(t[0], 10);
+      var isNow = hr === now || (i === 1 && (now < 8 || now > 13));
+      return '<div class="tt-row' + (isNow ? " now" : "") + '"><span class="tm">' + t[0] + '</span><span class="sub">' + t[1] + "</span></div>";
+    }).join("");
+    return el('<div class="glass-card gc-6"><div class="gc-h"><b>Today’s timetable</b><span style="font-size:12px;color:var(--ink-faint)">' + todayStr() + '</span></div><div class="tt">' + rows + "</div></div>");
+  }
+  function cardFee() {
+    return el('<div class="glass-card gc-6"><div class="gc-h"><b>Fee status</b></div>' +
+      '<div style="display:flex;align-items:baseline;gap:10px"><span style="font-family:var(--serif);font-size:26px;color:var(--good)">Paid</span><span style="font-size:13px;color:var(--ink-soft)">up to March 2026</span></div>' +
+      '<p style="font-size:13.5px;color:var(--ink-soft);margin-top:8px">Next instalment is generated on the 1st. Collect receipts from the school office.</p></div>');
+  }
+
+  function cardMarkAttendance() {
+    var saved = store.get("sj-att-" + dateKey(), {});
+    var rows = ROSTER.map(function (name, i) {
+      var v = saved[name] || (i % 7 === 3 ? "a" : "p");
+      return '<div class="stu" data-name="' + esc(name) + '"><span class="who"><span class="av">' + initials(name) + '</span>' + name + '</span>' +
+        '<div class="att-seg">' +
+          '<button class="p"' + (v === "p" ? " data-on" : "") + '>P</button>' +
+          '<button class="a"' + (v === "a" ? " data-on" : "") + '>A</button>' +
+          '<button class="l"' + (v === "l" ? " data-on" : "") + '>L</button>' +
+        '</div></div>';
+    }).join("");
+    var c = el('<div class="glass-card gc-8"><div class="gc-h"><b>Mark attendance · VII-B</b><button class="btn btn--primary btn--sm" data-save>Save</button></div><div class="roster">' + rows + "</div></div>");
+    c.querySelector(".roster").addEventListener("click", function (e) {
+      var b = e.target.closest("button"); if (!b) return;
+      var seg = b.parentElement; [].slice.call(seg.children).forEach(function (x) { x.removeAttribute("data-on"); });
+      b.setAttribute("data-on", "");
+    });
+    c.querySelector("[data-save]").addEventListener("click", function () {
+      var map = {};
+      [].slice.call(c.querySelectorAll(".stu")).forEach(function (s) {
+        var on = s.querySelector("[data-on]"); map[s.dataset.name] = on ? on.className : "p";
+      });
+      store.set("sj-att-" + dateKey(), map); toast("Attendance saved for " + todayStr());
+      renderApp();
+    });
+    return c;
+  }
+  function cardClassSummary() {
+    var saved = store.get("sj-att-" + dateKey(), {});
+    var p = 0, a = 0, l = 0;
+    ROSTER.forEach(function (n, i) { var v = saved[n] || (i % 7 === 3 ? "a" : "p"); if (v === "a") a++; else if (v === "l") l++; else p++; });
+    var pctv = Math.round(p / ROSTER.length * 100);
+    return el('<div class="glass-card gc-4"><div class="gc-h"><b>Today</b></div>' +
+      '<div style="font-family:var(--serif);font-size:40px;color:var(--brand-ink)">' + pctv + '%</div>' +
+      '<div class="att-legend" style="margin-top:8px"><span class="g">Present · ' + p + '</span><span class="a">Absent · ' + a + '</span><span class="l">Leave · ' + l + "</span></div></div>");
+  }
+
+  function cardKpis() {
+    return el('<div class="glass-card gc-12"><div class="gc-h"><b>At a glance</b><span style="font-size:12px;color:var(--ink-faint)">' + todayStr() + '</span></div>' +
+      '<div class="kpis"><div class="kpi"><b>1,240</b><span>students enrolled</span></div><div class="kpi"><b>92%</b><span>attendance today</span></div>' +
+      '<div class="kpi"><b>38</b><span>new admission enquiries</span></div><div class="kpi"><b>74</b><span>teaching &amp; support staff</span></div></div></div>');
+  }
+  function cardPostNotif() {
+    var c = el('<div class="glass-card gc-6"><div class="gc-h"><b>Post a notification</b></div>' +
+      '<form class="form" data-notif-form><div class="field"><label>Title</label><input name="t" required placeholder="e.g. Parent–teacher meeting"></div>' +
+      '<div class="field"><label>Message</label><textarea name="m" rows="2" required placeholder="Short details for parents and students"></textarea></div>' +
+      '<div class="field"><label>Audience</label><select name="au"><option>Whole school</option><option>Primary</option><option>Secondary</option><option>College</option><option>Class VII-B</option></select></div>' +
+      '<button class="btn btn--primary" type="submit">Publish</button></form>' +
+      '<p style="font-size:12px;color:var(--ink-faint);margin-top:10px">Published items appear in the Student and Teacher notification lists (stored in this browser for the demo).</p></div>');
+    c.querySelector("form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var f = e.target;
+      var extra = store.get("sj-notifs", []);
+      extra.unshift({ t: f.t.value, m: f.m.value + "  ·  " + f.au.value, d: "just now", read: false });
+      store.set("sj-notifs", extra.slice(0, 6));
+      f.reset(); toast("Notification published to " + "the school");
+    });
+    return c;
+  }
+  function cardAttendanceByClass() {
+    var data = [["Play Group–KG", 96], ["Primary I–V", 94], ["Secondary VI–X", 90], ["College XI–XII", 88]];
+    var rows = data.map(function (d) {
+      return '<div style="margin:12px 0"><div style="display:flex;justify-content:space-between;font-size:13.5px;margin-bottom:5px"><span>' + d[0] + '</span><span class="grade">' + d[1] + '%</span></div>' +
+        '<div class="res-bar"><i data-abc="' + d[1] + '" style="width:0"></i></div></div>';
+    }).join("");
+    return el('<div class="glass-card gc-6"><div class="gc-h"><b>Attendance by section</b><span style="font-size:12px;color:var(--ink-faint)">today</span></div>' + rows + "</div>");
+  }
+  function cardEnquiries() {
+    var rows = [["Hooria K.", "Play Group", "today"], ["Danish A.", "Class VI", "today"], ["Meerab S.", "Nursery", "yesterday"], ["Ahsan B.", "Class XI Pre-Med", "yesterday"], ["Laiba J.", "Class III", "2 days ago"]];
+    var list = rows.map(function (r) {
+      return '<div class="stu"><span class="who"><span class="av">' + initials(r[0]) + '</span><span>' + r[0] + '<br><span style="font-size:12px;color:var(--ink-faint)">' + r[1] + '</span></span></span><span style="font-size:12px;color:var(--ink-faint)">' + r[2] + "</span></div>";
+    }).join("");
+    return el('<div class="glass-card gc-12"><div class="gc-h"><b>Recent admission enquiries</b><button class="btn btn--ghost btn--sm">Export</button></div><div class="roster">' + list + "</div></div>");
+  }
+
+  function dateKey() { return new Date().toISOString().slice(0, 10); }
+  function initials(n) { return n.split(" ").map(function (x) { return x[0]; }).join("").slice(0, 2).toUpperCase(); }
+  function esc(s) { return String(s).replace(/"/g, "&quot;"); }
+
+  // initial route — #/ home, #/about … sub-pages, #/portal login, #/portal/<role> straight to a dashboard
+  route();
+})();
+</script>
+
+</body>
+</html>
+
