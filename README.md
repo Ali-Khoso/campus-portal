@@ -61,6 +61,17 @@ compiled** (a Node toolchain is needed to build and run those).
 
 ---
 
+## Download the project
+
+**Clone it with Git:**
+
+```bash
+git clone https://github.com/Ali-Khoso/campus-portal.git
+cd campus-portal
+```
+
+**Or download it without Git:** click the green **Code** button at the top of this page, choose **Download ZIP**, extract it and open the `campus-portal-main` folder.
+
 ## Run locally
 
 It is a static file — no server required.
